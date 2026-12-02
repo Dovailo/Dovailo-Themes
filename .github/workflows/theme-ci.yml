@@ -1,0 +1,41 @@
+name: Validate & Build Themes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate themes
+        run: npm run validate
+
+      - name: Build theme packages (.zip)
+        run: npm run build
+
+      - name: Upload built zips artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dovailo-themes-zips
+          path: dist/*.zip
+
+      - name: Create Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true

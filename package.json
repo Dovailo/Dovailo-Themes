@@ -1,0 +1,14 @@
+{
+  "name": "dovailo-themes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official theme registry, starter templates, and build scripts for Dovailo",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-themes.mjs",
+    "build": "node scripts/build-themes.mjs"
+  }
+}

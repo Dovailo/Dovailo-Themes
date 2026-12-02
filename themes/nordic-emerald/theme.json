@@ -1,0 +1,51 @@
+{
+  "id": "nordic-emerald",
+  "name": "Nordic Emerald",
+  "version": "1.0.0",
+  "specVersion": 1,
+  "author": "Dovailo Team",
+  "description": "清新北欧翡翠绿官方示例主题（含 CSS 变量、自定义样式表与动态 ESM 顶栏/登录挂件，可直接打包上传体验或二次开发）",
+  "preview": "preview.svg",
+  "entry": "entry.js",
+  "styles": [
+    "style.css"
+  ],
+  "variables": {
+    "light": {
+      "--el-color-primary": "#0F766E",
+      "--el-color-primary-dark-2": "#115E59",
+      "--el-color-primary-light-3": "#14B8A6",
+      "--el-color-primary-light-5": "#5EEAD4",
+      "--el-color-primary-light-7": "#99F6E4",
+      "--el-color-primary-light-9": "#F0FDFA",
+      "--accent-rgb": "15, 118, 110",
+      "--accent-active-text": "#0F766E",
+      "--aside-backgound": "#042F2E",
+      "--aside-bg-gradient": "linear-gradient(180deg, #042F2E 0%, #0F3D3E 100%)",
+      "--aside-menu-active-background": "rgba(45, 212, 191, 0.18)",
+      "--settings-page-background": "#F3FAF8",
+      "--account-panel-background": "#F6FBF9",
+      "--choose-account-background": "#E6FAF5",
+      "--email-hover-background": "#F0FDFA"
+    },
+    "dark": {
+      "--el-color-primary": "#14B8A6",
+      "--el-color-primary-dark-2": "#2DD4BF",
+      "--el-color-primary-light-3": "#0D9488",
+      "--el-color-primary-light-5": "#0F766E",
+      "--el-color-primary-light-7": "#115E59",
+      "--el-color-primary-light-9": "rgba(20, 184, 166, 0.14)",
+      "--accent-rgb": "20, 184, 166",
+      "--accent-active-text": "#2DD4BF",
+      "--aside-backgound": "#081C1B",
+      "--aside-bg-gradient": "linear-gradient(180deg, #081C1B 0%, #0D2625 100%)",
+      "--aside-menu-active-background": "rgba(45, 212, 191, 0.15)",
+      "--settings-page-background": "#0B1312"
+    }
+  },
+  "slots": [],
+  "widgets": [
+    "header-extra",
+    "login-extra"
+  ]
+}
