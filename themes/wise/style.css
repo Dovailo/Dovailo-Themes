@@ -3458,3 +3458,255 @@ html[data-ui-theme="wise"] .wise-mobile-tabbar-host.mobile-tabbar-layer {
     letter-spacing: -0.01em;
   }
 }
+
+
+/* ==========================================================================
+   Wise UI v1.3.0 Visual & Responsive Parity Patch
+   - Accent primary (+) circle button for Users / Roles / Invite Keys
+   - Header/body breathing gap on Element Plus tables
+   - Restore & style portrait mobile Users & Roles views (avoid blank pages)
+   - Unified compose modal & TinyMCE canvas background
+   - Wise-styled Element Plus Image Viewer (.el-image-viewer__*)
+   - Email list scrolled top hairline using Wise border token
+   ========================================================================== */
+
+/* Admin header-actions direct <svg> circular buttons (Users, Roles, Invite Keys) */
+html[data-ui-theme="wise"] .perm-box > .header-actions > svg.icon.wise-circle-38-18,
+html[data-ui-theme="wise"] .reg-key > .header-actions > svg.icon.wise-circle-38-18,
+html[data-ui-theme="wise"] .user-box > .header-actions > svg.icon.wise-circle-38-18 {
+  display: block !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  padding: 9px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-ui-theme="wise"] .perm-box > .header-actions > svg.icon.wise-first-accent-btn,
+html[data-ui-theme="wise"] .reg-key > .header-actions > svg.icon.wise-first-accent-btn,
+html[data-ui-theme="wise"] .user-box > .header-actions > svg.icon.wise-first-accent-btn {
+  background: var(--el-color-primary) !important;
+  border-color: transparent !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+}
+
+html[data-ui-theme="wise"] .perm-box > .header-actions > svg.icon.wise-first-accent-btn:hover,
+html[data-ui-theme="wise"] .reg-key > .header-actions > svg.icon.wise-first-accent-btn:hover,
+html[data-ui-theme="wise"] .user-box > .header-actions > svg.icon.wise-first-accent-btn:hover {
+  background: var(--accent-hover, var(--el-color-primary-dark-2)) !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+}
+
+/* Fix el-table header-wrapper & body-wrapper sticking together */
+html[data-ui-theme="wise"] .el-table .el-table__header-wrapper {
+  margin-bottom: 10px !important;
+}
+
+html[data-ui-theme="wise"] .el-table .el-table__header-wrapper tr th.el-table__cell {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+html[data-ui-theme="wise"] .el-table .el-table__body-wrapper tbody tr:first-child td.el-table__cell {
+  border-top: none !important;
+}
+
+/* Restore mobile Users & Roles content (override legacy wise-views display:none) */
+@media (max-width: 767px) {
+  html[data-ui-theme="wise"] .user-box > .header-actions,
+  html[data-ui-theme="wise"] .perm-box > .header-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    padding: 2px 18px 12px !important;
+    gap: 8px !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box > .header-actions .search {
+    flex: 1 1 140px !important;
+    min-width: 120px !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box .el-table,
+  html[data-ui-theme="wise"] .perm-box .el-table {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box .el-table .el-table__header-wrapper,
+  html[data-ui-theme="wise"] .perm-box .el-table .el-table__header-wrapper {
+    margin-bottom: 8px !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box .el-table td.el-table__cell,
+  html[data-ui-theme="wise"] .perm-box .el-table td.el-table__cell {
+    padding: 12px 0 !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box .el-table .el-button--small,
+  html[data-ui-theme="wise"] .perm-box .el-table .el-button--small {
+    padding: 0 10px !important;
+    min-width: 0 !important;
+  }
+}
+
+/* Unified canvas background for Compose Modal (write-box), TinyMCE, and Sent/Mail lists */
+html[data-ui-theme="wise"] .email-container,
+html[data-ui-theme="wise"] .email-container .scroll {
+  background: var(--wise-canvas) !important;
+}
+
+html[data-ui-theme="wise"] .email-container .scroll::before {
+  background: var(--wise-border) !important;
+}
+
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .container,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .address-fields,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .editor-box,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox-tinymce,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-editor-container,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-sidebar-wrap,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-edit-area,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-edit-area__iframe,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-toolbar-overlord,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-toolbar__primary,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .button-item {
+  background: var(--wise-canvas) !important;
+  background-color: var(--wise-canvas) !important;
+}
+
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .el-input-tag,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .el-input-tag__input {
+  background: transparent !important;
+  color: var(--wise-ink) !important;
+}
+
+/* Wise-styled Element Plus Image Viewer (.el-image-viewer__*) */
+html[data-ui-theme="wise"] .el-image-viewer__mask {
+  background: rgba(14, 15, 12, 0.78) !important;
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__close,
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__prev,
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__next {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  background: var(--wise-surface-elevated, var(--wise-canvas)) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  font-size: 18px !important;
+  transition:
+    background-color 180ms var(--wise-ios-ease),
+    border-color 180ms var(--wise-ios-ease),
+    transform 160ms var(--wise-ios-press) !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__close:hover,
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__prev:hover,
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__next:hover {
+  background: var(--wise-canvas-soft) !important;
+  border-color: var(--wise-border-strong) !important;
+  color: var(--wise-ink) !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__close:active,
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__prev:active,
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__next:active {
+  transform: scale(0.92) !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__btn.el-image-viewer__actions {
+  height: 46px !important;
+  width: auto !important;
+  min-width: 248px !important;
+  padding: 0 12px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  background: var(--wise-surface-elevated, var(--wise-canvas)) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__actions__inner {
+  gap: 6px !important;
+  color: var(--wise-ink) !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__actions__inner .el-icon {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  font-size: 18px !important;
+  color: var(--wise-ink) !important;
+  transition:
+    background-color 160ms var(--wise-ios-ease),
+    transform 150ms var(--wise-ios-press) !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__actions__inner .el-icon:hover {
+  background: var(--wise-canvas-soft) !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__actions__inner .el-icon:active {
+  transform: scale(0.9) !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__actions__divider {
+  background-color: var(--wise-border-ring) !important;
+  height: 16px !important;
+  margin: 0 2px !important;
+}
+
+html[data-ui-theme="wise"] .el-image-viewer__progress {
+  padding: 5px 14px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  background: var(--wise-surface-elevated, var(--wise-canvas)) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+
+/* Sync ALL el-dialog & theme-manager-dialog backgrounds to Wise canvas in light & dark modes */
+html[data-ui-theme="wise"] .el-dialog,
+html[data-ui-theme="wise"].dark .el-dialog,
+html[data-ui-theme="wise"] .el-message-box,
+html[data-ui-theme="wise"].dark .el-message-box {
+  --el-dialog-bg-color: var(--wise-canvas) !important;
+  background: var(--wise-canvas) !important;
+  background-color: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+}
+
+html[data-ui-theme="wise"] .theme-manager-dialog .tm-card {
+  background: var(--wise-canvas-soft) !important;
+  border-color: var(--wise-border) !important;
+}
+
+html[data-ui-theme="wise"] .theme-manager-dialog .tm-card.is-active {
+  background: var(--wise-canvas) !important;
+  border-color: var(--el-color-primary) !important;
+}
+
+html[data-ui-theme="wise"] .theme-manager-dialog .tm-meta-strip,
+html[data-ui-theme="wise"] .theme-manager-dialog .tm-dropzone,
+html[data-ui-theme="wise"] .theme-manager-dialog .tm-upload-progress-box {
+  background: var(--wise-canvas-soft) !important;
+  border-color: var(--wise-border-ring) !important;
+}

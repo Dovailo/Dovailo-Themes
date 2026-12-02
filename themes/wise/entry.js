@@ -727,14 +727,72 @@ export default function defineWiseTheme(ctx) {
             }
           }
 
-          // 9. Admin pages header-actions (Role, User, Reg-key, Analysis)
-          document.querySelectorAll('.perm-box .header-actions > svg.icon').forEach((svg, idx) => {
-            applyWiseSvg(svg, idx === 0 ? 'plus' : 'refresh', 38, ['wise-svg-circle-btn', 'wise-circle-38-18']);
-          });
-          document.querySelectorAll('.reg-key-box .header-actions svg.icon, .user-box .header-actions svg.icon').forEach((svg) => {
-            if (svg.classList.contains('reload') || svg.classList.contains('mobile-hide-refresh')) {
+          // 9. Admin pages header-actions (Role, Reg-key, User) & cards
+          document.querySelectorAll('.perm-box > .header-actions > svg.icon').forEach((svg, idx) => {
+            if (idx === 0) {
+              applyWiseSvg(svg, 'plus', 38, ['wise-svg-circle-btn', 'wise-circle-38-18', 'wise-first-accent-btn']);
+            } else {
               applyWiseSvg(svg, 'refresh', 38, ['wise-svg-circle-btn', 'wise-circle-38-18']);
             }
+          });
+
+          // Invite Keys (.reg-key): [plus, search, refresh, broom] + card dropdown setting gear -> more
+          document.querySelectorAll('.reg-key > .header-actions > svg.icon').forEach((svg, idx) => {
+            if (idx === 0) {
+              applyWiseSvg(svg, 'plus', 38, ['wise-svg-circle-btn', 'wise-circle-38-18', 'wise-first-accent-btn']);
+            } else if (idx === 1) {
+              applyWiseSvg(svg, 'search', 38, ['wise-svg-circle-btn', 'wise-circle-38-18']);
+            } else if (idx === 2) {
+              applyWiseSvg(svg, 'refresh', 38, ['wise-svg-circle-btn', 'wise-circle-38-18']);
+            } else if (idx === 3) {
+              applyWiseSvg(svg, 'broom', 38, ['wise-svg-circle-btn', 'wise-circle-38-18']);
+            }
+          });
+          document.querySelectorAll('.reg-key .code-item .setting-trigger svg').forEach((svg) => {
+            applyWiseSvg(svg, 'more', 18);
+          });
+
+          // User list (.user-box): [plus, search, sort-desc|sort-asc, refresh, trash]
+          document.querySelectorAll('.user-box > .header-actions > svg.icon').forEach((svg, idx) => {
+            if (idx === 0) {
+              applyWiseSvg(svg, 'plus', 38, ['wise-svg-circle-btn', 'wise-circle-38-18', 'wise-first-accent-btn']);
+            } else if (idx === 1) {
+              applyWiseSvg(svg, 'search', 38, ['wise-svg-circle-btn', 'wise-circle-38-18']);
+            } else if (idx === 2) {
+              const { rawHtml } = getOrigSvgSignature(svg);
+              const isAsc = rawHtml.includes('V6.916') || rawHtml.includes('17.4 8.4');
+              applyWiseSvg(svg, isAsc ? 'sort-asc' : 'sort-desc', 38, ['wise-svg-circle-btn', 'wise-circle-38-18']);
+            } else if (idx === 3) {
+              applyWiseSvg(svg, 'refresh', 38, ['wise-svg-circle-btn', 'wise-circle-38-18']);
+            } else if (idx === 4) {
+              applyWiseSvg(svg, 'trash', 38, ['wise-svg-circle-btn', 'wise-circle-38-18']);
+            }
+          });
+
+          // Compose modal (.send:not(.email-row) .write-box) header icons
+          document.querySelectorAll('.send:not(.email-row) .write-box .title .title-text svg').forEach((svg) => {
+            applyWiseSvg(svg, 'compose', 18);
+          });
+          document.querySelectorAll('.send:not(.email-row) .write-box .title > div:last-child').forEach((closeWrap) => {
+            const svg = closeWrap.querySelector('svg');
+            if (!svg) return;
+            addTrackedClass(closeWrap, 'wise-close-btn');
+            applyWiseSvg(svg, 'close', 16);
+          });
+
+          // Analytics KPI card icons (inbox, sent, all-mail, users)
+          const kpiIcons = ['inbox', 'sent', 'all-mail', 'users'];
+          document.querySelectorAll('.analysis .number-item .count-icon svg').forEach((svg, idx) => {
+            const name = kpiIcons[idx];
+            if (name) applyWiseSvg(svg, name, 22);
+          });
+
+          // Personal settings avatar camera & inline edit pencil
+          document.querySelectorAll('.settings-page .setting-avatar .avatar-hover-mask svg').forEach((svg) => {
+            applyWiseSvg(svg, 'camera', 18);
+          });
+          document.querySelectorAll('.settings-page .inline-edit-btn svg').forEach((svg) => {
+            applyWiseSvg(svg, 'edit', 14);
           });
 
           // 10. Mobile bottom tabbar icons & first-paint mobile page title sync
