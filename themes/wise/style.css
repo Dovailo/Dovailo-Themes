@@ -1547,6 +1547,15 @@ html[data-ui-theme=wise] .email-container .header-actions .icon:hover {
 html[data-ui-theme=wise] .email-container .header-actions .icon:active {
   transform: scale(0.92);
 }
+html[data-ui-theme=wise] .email-container .header-actions .header-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+html[data-ui-theme=wise] .email-container .header-actions .header-right .icon.more-icon {
+  margin: 0 !important;
+  margin-left: 0 !important;
+}
 html[data-ui-theme=wise] .email-container .header-actions .email-count {
   font-size: 12.5px;
   font-weight: 700;
@@ -2143,14 +2152,17 @@ html[data-ui-theme=wise] .settings-container .identity-text {
 }
 html[data-ui-theme=wise] .settings-page .identity-name-row,
 html[data-ui-theme=wise] .settings-container .identity-name-row {
+  display: inline-flex !important;
+  align-items: center !important;
   justify-content: center !important;
-  gap: 8px !important;
+  gap: 10px !important;
 }
 html[data-ui-theme=wise] .settings-page .identity-name,
 html[data-ui-theme=wise] .settings-container .identity-name {
   font-family: var(--wise-display-font);
   font-size: 24px !important;
   font-weight: 900 !important;
+  line-height: 1.2 !important;
   letter-spacing: -0.03em;
   color: var(--wise-ink) !important;
 }
@@ -2167,12 +2179,28 @@ html[data-ui-theme=wise] .settings-container .identity-email {
 }
 html[data-ui-theme=wise] .settings-page .inline-edit-btn,
 html[data-ui-theme=wise] .settings-container .inline-edit-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  height: 28px !important;
+  line-height: 1 !important;
   border-radius: var(--wise-radius-pill) !important;
-  padding: 4px 12px !important;
+  padding: 0 12px !important;
   background: var(--accent-pale) !important;
   color: var(--accent-deep, var(--el-color-primary)) !important;
   font-weight: 700 !important;
+  vertical-align: middle !important;
   transition: background-color 160ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .settings-page .inline-edit-btn svg,
+html[data-ui-theme=wise] .settings-container .inline-edit-btn svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+html[data-ui-theme=wise] .settings-page .inline-edit-btn span,
+html[data-ui-theme=wise] .settings-container .inline-edit-btn span {
+  line-height: 1 !important;
 }
 html[data-ui-theme=wise] .settings-page .inline-edit-btn:hover,
 html[data-ui-theme=wise] .settings-container .inline-edit-btn:hover {
@@ -3518,9 +3546,8 @@ html[data-ui-theme="wise"] .el-table .el-table__body-wrapper tbody tr:first-chil
   border-top: none !important;
 }
 
-/* Restore mobile Users & Roles content (override legacy wise-views display:none) */
+/* Mobile Roles table & Wise native mobile Users polish */
 @media (max-width: 767px) {
-  html[data-ui-theme="wise"] .user-box > .header-actions,
   html[data-ui-theme="wise"] .perm-box > .header-actions {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -3529,53 +3556,25 @@ html[data-ui-theme="wise"] .el-table .el-table__body-wrapper tbody tr:first-chil
     gap: 10px 8px !important;
   }
 
-  html[data-ui-theme="wise"] .user-box > .header-actions .mobile-hide-refresh,
   html[data-ui-theme="wise"] .perm-box > .header-actions .mobile-hide-refresh,
   html[data-ui-theme="wise"] .reg-key > .header-actions .mobile-hide-refresh {
     display: none !important;
   }
 
-  html[data-ui-theme="wise"] .user-box > .header-actions .search {
-    order: 1 !important;
-    flex: 1 1 calc(100% - 102px) !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-  }
-
-  html[data-ui-theme="wise"] .user-box > .header-actions .search .search-input {
-    width: 100% !important;
-  }
-
-  html[data-ui-theme="wise"] .user-box > .header-actions .status-select {
-    order: 2 !important;
-    flex-shrink: 0 !important;
-    width: 92px !important;
-  }
-
-  html[data-ui-theme="wise"] .user-box > .header-actions > svg.icon,
-  html[data-ui-theme="wise"] .user-box > .header-actions > .icon {
-    order: 3 !important;
-  }
-
-  html[data-ui-theme="wise"] .user-box .scrollbar,
   html[data-ui-theme="wise"] .perm-box .perm-scrollbar {
     padding: 4px 12px calc(104px + var(--safe-bottom)) !important;
   }
 
-  html[data-ui-theme="wise"] .user-box .el-table,
   html[data-ui-theme="wise"] .perm-box .el-table {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
   }
 
-  html[data-ui-theme="wise"] .user-box .el-table .el-table__header-wrapper,
   html[data-ui-theme="wise"] .perm-box .el-table .el-table__header-wrapper {
     margin-bottom: 8px !important;
   }
 
-  html[data-ui-theme="wise"] .user-box .el-table th.el-table__cell .cell,
-  html[data-ui-theme="wise"] .user-box .el-table td.el-table__cell .cell,
   html[data-ui-theme="wise"] .perm-box .el-table th.el-table__cell .cell,
   html[data-ui-theme="wise"] .perm-box .el-table td.el-table__cell .cell {
     padding: 0 6px !important;
@@ -3583,21 +3582,33 @@ html[data-ui-theme="wise"] .el-table .el-table__body-wrapper tbody tr:first-chil
     text-overflow: clip !important;
   }
 
-  html[data-ui-theme="wise"] .user-box .el-table .el-table-column--selection .cell {
-    padding: 0 4px !important;
-    display: flex !important;
-    justify-content: center !important;
-  }
-
-  html[data-ui-theme="wise"] .user-box .el-table td.el-table__cell,
   html[data-ui-theme="wise"] .perm-box .el-table td.el-table__cell {
     padding: 11px 0 !important;
   }
 
-  html[data-ui-theme="wise"] .user-box .el-table .el-button--small,
   html[data-ui-theme="wise"] .perm-box .el-table .el-button--small {
     padding: 0 10px !important;
     min-width: 0 !important;
+  }
+
+  html[data-ui-theme="wise"] .wise-mobile-user-controls .wise-filter-pills {
+    gap: 6px !important;
+  }
+
+  html[data-ui-theme="wise"] .wise-mobile-user-controls .wise-filter-pill {
+    padding: 0 13px !important;
+  }
+
+  html[data-ui-theme="wise"] .wise-mobile-user-controls .wise-add-pill {
+    padding: 0 14px !important;
+  }
+
+  html[data-ui-theme="wise"] .wise-mobile-user-controls .wise-mobile-search-input .el-input__wrapper {
+    box-shadow: none !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box .scrollbar {
+    padding: 4px 14px calc(104px + var(--safe-bottom)) !important;
   }
 }
 

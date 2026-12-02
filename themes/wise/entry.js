@@ -434,10 +434,253 @@ export default function defineWiseTheme(ctx) {
     }
   });
 
+  // Authentic Wise Portrait Mobile User List Controls (filter pills + Add pill + search/sort row)
+  const WiseMobileUserControls = defineComponent({
+    name: 'WiseMobileUserControls',
+    inheritAttrs: false,
+    props: {
+      sdk: { type: Object, default: null },
+      fallback: { type: [Object, Function], default: null },
+      params: { type: Object, required: true },
+      onSearch: { type: Function, default: null },
+      onOpenAdd: { type: Function, default: null },
+      onChangeTimeSort: { type: Function, default: null }
+    },
+    setup(props) {
+      const ElInput = ctx.components?.ElInput;
+      const makeIcon = (name, size) => h('svg', {
+        class: 'wise-icon',
+        width: size,
+        height: size,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        'aria-hidden': 'true',
+        'data-wise-icon': name,
+        innerHTML: WISE_ICONS[name] || ''
+      });
+
+      const filters = [
+        { value: -1, key: 'all' },
+        { value: 0, key: 'active' },
+        { value: 1, key: 'banned' },
+        { value: -2, key: 'deleted' }
+      ];
+
+      return () => {
+        const p = props.params || {};
+        const sortIcon = p.timeSort === 1 ? 'sort-desc' : 'sort-asc';
+
+        const searchInput = ElInput
+          ? h(ElInput, {
+              modelValue: p.email,
+              'onUpdate:modelValue': (val) => { p.email = val; },
+              class: 'wise-mobile-search-input',
+              placeholder: ctx.i18n.t('searchByEmail'),
+              clearable: true,
+              onKeyup: (e) => {
+                if (e?.key === 'Enter') props.onSearch?.();
+              }
+            })
+          : h('input', {
+              value: p.email || '',
+              class: 'wise-mobile-search-input wise-mobile-native-input',
+              placeholder: ctx.i18n.t('searchByEmail'),
+              onInput: (e) => { p.email = e.target.value; },
+              onKeyup: (e) => {
+                if (e?.key === 'Enter') props.onSearch?.();
+              }
+            });
+
+        return h('div', { class: 'wise-mobile-only wise-mobile-user-controls' }, [
+          h('div', { class: 'wise-filter-row' }, [
+            h(
+              'div',
+              { class: 'wise-filter-pills' },
+              filters.map((item) =>
+                h(
+                  'button',
+                  {
+                    key: item.value,
+                    type: 'button',
+                    class: ['wise-filter-pill', { active: p.status === item.value }],
+                    onClick: () => {
+                      p.status = item.value;
+                      props.onSearch?.();
+                    }
+                  },
+                  ctx.i18n.t(item.key)
+                )
+              )
+            ),
+            h(
+              'button',
+              {
+                type: 'button',
+                class: 'wise-add-pill',
+                onClick: () => props.onOpenAdd?.()
+              },
+              [makeIcon('plus', 15), h('span', null, ctx.i18n.t('add'))]
+            )
+          ]),
+          h('div', { class: 'wise-search-row' }, [
+            searchInput,
+            h(
+              'button',
+              {
+                type: 'button',
+                class: 'wise-circle-tool',
+                'aria-label': ctx.i18n.t('search'),
+                onClick: () => props.onSearch?.()
+              },
+              [makeIcon('search', 16)]
+            ),
+            h(
+              'button',
+              {
+                type: 'button',
+                class: 'wise-circle-tool',
+                'aria-label': 'Sort',
+                onClick: () => props.onChangeTimeSort?.()
+              },
+              [makeIcon(sortIcon, 16)]
+            )
+          ])
+        ]);
+      };
+    }
+  });
+
+  // Authentic Wise Portrait Mobile Open User List (avatar + email + role/received meta + more menu)
+  const WiseMobileUserList = defineComponent({
+    name: 'WiseMobileUserList',
+    inheritAttrs: false,
+    props: {
+      sdk: { type: Object, default: null },
+      fallback: { type: [Object, Function], default: null },
+      users: { type: Array, default: () => [] },
+      currentUserType: { type: Number, default: -1 },
+      toRoleName: { type: Function, default: null },
+      setStatusName: { type: Function, default: null },
+      onOpenSetPwd: { type: Function, default: null },
+      onOpenSetType: { type: Function, default: null },
+      onSetStatus: { type: Function, default: null },
+      onRestore: { type: Function, default: null },
+      onOpenAccountList: { type: Function, default: null },
+      onOpenDetails: { type: Function, default: null }
+    },
+    setup(props) {
+      const ElDropdown = ctx.components?.ElDropdown;
+      const ElDropdownMenu = ctx.components?.ElDropdownMenu;
+      const ElDropdownItem = ctx.components?.ElDropdownItem;
+
+      const moreIcon = () => h('svg', {
+        class: 'wise-icon',
+        width: 17,
+        height: 17,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        'aria-hidden': 'true',
+        'data-wise-icon': 'more',
+        innerHTML: WISE_ICONS.more
+      });
+
+      return () => {
+        const list = Array.isArray(props.users) ? props.users : [];
+        return h(
+          'div',
+          { class: 'wise-mobile-only wise-mobile-list' },
+          list.map((row) => {
+            const initial = String(row?.email || 'U').charAt(0).toUpperCase();
+            const roleLabel = props.toRoleName?.(row.type) || row?.role?.name || 'Member';
+            const recvCount = Number.isFinite(Number(row?.receiveEmailCount)) ? Number(row.receiveEmailCount) : 0;
+            const canAct = !(row.type === 0 && props.currentUserType !== 0);
+
+            const metaNodes = [
+              h('span', null, roleLabel),
+              h('span', null, '·'),
+              h('span', null, `${ctx.i18n.t('tabReceived')} ${recvCount}`)
+            ];
+            if (row.isDel === 1) {
+              metaNodes.push(h('span', { class: 'wise-mini-pill is-muted' }, ctx.i18n.t('deleted')));
+            } else if (row.status === 1) {
+              metaNodes.push(h('span', { class: 'wise-mini-pill is-danger' }, ctx.i18n.t('banned')));
+            }
+
+            let actionNode = null;
+            if (canAct && ElDropdown && ElDropdownMenu && ElDropdownItem) {
+              const menuItems = [
+                h(ElDropdownItem, { onClick: () => props.onOpenSetPwd?.(row) }, () => ctx.i18n.t('chgPwd')),
+                h(ElDropdownItem, { onClick: () => props.onOpenSetType?.(row) }, () => ctx.i18n.t('perm'))
+              ];
+              if (row.type !== 0) {
+                if (row.isDel !== 1) {
+                  menuItems.push(
+                    h(ElDropdownItem, { onClick: () => props.onSetStatus?.(row) }, () => props.setStatusName?.(row) || '')
+                  );
+                } else {
+                  menuItems.push(
+                    h(ElDropdownItem, { onClick: () => props.onRestore?.(row) }, () => ctx.i18n.t('restore'))
+                  );
+                }
+              }
+              menuItems.push(
+                h(ElDropdownItem, { onClick: () => props.onOpenAccountList?.(row.userId) }, () => ctx.i18n.t('account')),
+                h(ElDropdownItem, { onClick: () => props.onOpenDetails?.(row) }, () => ctx.i18n.t('details'))
+              );
+
+              actionNode = h(
+                ElDropdown,
+                { trigger: 'click', placement: 'bottom-end' },
+                {
+                  default: () => h(
+                    'button',
+                    {
+                      type: 'button',
+                      class: 'wise-circle-tool',
+                      'aria-label': ctx.i18n.t('action')
+                    },
+                    [moreIcon()]
+                  ),
+                  dropdown: () => h(ElDropdownMenu, null, () => menuItems)
+                }
+              );
+            }
+
+            return h(
+              'div',
+              {
+                key: row.userId ?? row.email,
+                class: 'wise-mobile-row',
+                onClick: () => props.onOpenDetails?.(row)
+              },
+              [
+                h('div', { class: 'wise-mobile-avatar' }, initial),
+                h('div', { class: 'wise-mobile-row-body' }, [
+                  h('div', { class: 'wise-mobile-row-title' }, row.email),
+                  h('div', { class: 'wise-mobile-row-meta' }, metaNodes)
+                ]),
+                h(
+                  'div',
+                  {
+                    class: 'wise-mobile-row-action',
+                    onClick: (e) => e.stopPropagation()
+                  },
+                  actionNode ? [actionNode] : []
+                )
+              ]
+            );
+          })
+        );
+      };
+    }
+  });
+
   return {
     views: {
       'mobile-subnav': WiseMobileSubnavEmpty,
-      'mobile-tabbar': WiseMobileTabbar
+      'mobile-tabbar': WiseMobileTabbar,
+      'user-mobile-controls': WiseMobileUserControls,
+      'user-mobile-list': WiseMobileUserList
     },
     setup() {
       const rootEl = document.documentElement;

@@ -10,7 +10,7 @@ Official theme repository, starter templates, validation/packaging tools, and pl
 
 | 主题 ID | 名称 | 版本 | 说明 | 覆盖能力 |
 | :--- | :--- | :--- | :--- | :--- |
-| `wise` | [Wise UI](./themes/wise) | `1.3.1` | 灵感源自 Wise 与 iOS 的极简高对比度界面：零阴影纯色画布、随强调色和谐调制的浅/深色表面、全胶囊按钮、Inter 字体、全套 WiseIcon 线性图标、3 条目手机端底栏、Wise 图片查看器与 iOS 弹性动效 | CSS 变量、完整样式表、`mobile-tabbar` / `mobile-subnav` 视图槽位、全套 WiseIcon 同步 |
+| `wise` | [Wise UI](./themes/wise) | `1.3.2` | 灵感源自 Wise 与 iOS 的极简高对比度界面：零阴影纯色画布、随强调色和谐调制的浅/深色表面、全胶囊按钮、Inter 字体、全套 WiseIcon 线性图标、3 条目手机端底栏、原版移动端用户列表、Wise 图片查看器与 iOS 弹性动效 | CSS 变量、完整样式表、`mobile-tabbar` / `mobile-subnav` / `user-mobile-*` 视图槽位、全套 WiseIcon 同步 |
 | `nordic-emerald` | [Nordic Emerald](./themes/nordic-emerald) | `1.0.0` | 清新北欧翡翠绿官方示例主题，支持浅/深双色模式与动态顶栏/登录挂件 | CSS 变量、样式表、ESM Widgets (`header-extra`, `login-extra`) |
 
 ---
