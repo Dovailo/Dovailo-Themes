@@ -177,9 +177,247 @@ function applyWisePalette(accentValue, isDark) {
 }
 
 export default function defineWiseTheme(ctx) {
-  const { watch, nextTick } = ctx.vue;
+  const { h, defineComponent, ref, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount } = ctx.vue;
+
+  const TABBAR_MAIL_ROUTES = new Set(['email', 'send', 'draft', 'star', 'trash']);
+  const MANAGE_NAV_ITEMS = [
+    { name: 'analysis', perm: 'analysis:query' },
+    { name: 'user', perm: 'user:query' },
+    { name: 'all-email', perm: 'all-email:query' },
+    { name: 'role', perm: 'role:query' },
+    { name: 'reg-key', perm: 'reg-key:query' },
+    { name: 'sys-setting', perm: 'setting:query' }
+  ];
+  const TABBAR_MANAGE_ROUTES = new Set(MANAGE_NAV_ITEMS.map((item) => item.name));
+
+  // Empty replacement for mobile-subnav in Wise mobile layout (folders & admin live in hamburger drawer)
+  const WiseMobileSubnavEmpty = defineComponent({
+    name: 'WiseMobileSubnavEmpty',
+    setup() {
+      return () => null;
+    }
+  });
+
+  // Authentic Wise 3-tab flat floating pill mobile tabbar (Mail / Manage / Settings)
+  const WiseMobileTabbar = defineComponent({
+    name: 'WiseMobileTabbar',
+    setup() {
+      const dockRef = ref(null);
+      const isPressing = ref(false);
+      const tabRefs = new Map();
+      const lastMailRoute = ref('email');
+      const lastManageRoute = ref('');
+      const pillStyle = reactive({ left: 0, width: 0, visible: false });
+      let resizeObserver = null;
+
+      const permittedManageItems = computed(() => {
+        void ctx.stores.user?.user?.permKeys?.length;
+        return MANAGE_NAV_ITEMS.filter((item) => ctx.utils.hasPerm(item.perm));
+      });
+
+      const canManage = computed(() => permittedManageItems.value.length > 0);
+
+      const getTabLabel = (tab) => {
+        if (tab.name === 'email') {
+          return ctx.i18n.locale === 'zh' ? '邮件' : 'Mail';
+        }
+        return ctx.i18n.t(tab.labelKey);
+      };
+
+      const visibleTabs = computed(() => {
+        const tabs = [
+          { name: 'email', labelKey: 'tabMail', wiseIcon: 'inbox' }
+        ];
+        if (canManage.value) {
+          tabs.push({ name: 'manage', labelKey: 'manage', wiseIcon: 'manage' });
+        }
+        tabs.push({ name: 'setting', labelKey: 'tabSettings', wiseIcon: 'settings' });
+        return tabs;
+      });
+
+      const routeMetaName = computed(() => {
+        const r = ctx.router.currentRoute.value;
+        return String(r?.meta?.name || r?.name || '');
+      });
+
+      const showTabbar = computed(() => routeMetaName.value !== 'content');
+
+      const activeTabName = computed(() => {
+        const current = routeMetaName.value;
+        if (TABBAR_MANAGE_ROUTES.has(current)) return 'manage';
+        if (TABBAR_MAIL_ROUTES.has(current)) return 'email';
+        return current;
+      });
+
+      const setTabRef = (name, el) => {
+        if (el) tabRefs.set(name, el);
+        else tabRefs.delete(name);
+      };
+
+      const updatePill = () => {
+        const dockEl = dockRef.value;
+        const activeEl = tabRefs.get(activeTabName.value);
+        if (!dockEl || !activeEl) {
+          pillStyle.visible = false;
+          return;
+        }
+        pillStyle.left = activeEl.offsetLeft;
+        pillStyle.width = activeEl.offsetWidth;
+        pillStyle.visible = activeEl.offsetWidth > 0;
+      };
+
+      const scheduleUpdatePill = () => {
+        nextTick(() => {
+          updatePill();
+          requestAnimationFrame(updatePill);
+        });
+      };
+
+      watch(routeMetaName, (name) => {
+        if (TABBAR_MANAGE_ROUTES.has(name)) {
+          lastManageRoute.value = name;
+        }
+        if (TABBAR_MAIL_ROUTES.has(name)) {
+          lastMailRoute.value = name;
+        }
+      }, { immediate: true });
+
+      watch(
+        () => [activeTabName.value, visibleTabs.value.length, showTabbar.value, ctx.i18n.locale],
+        () => scheduleUpdatePill(),
+        { immediate: true }
+      );
+
+      const handleResize = () => updatePill();
+
+      onMounted(() => {
+        scheduleUpdatePill();
+        window.addEventListener('resize', handleResize);
+        if (typeof ResizeObserver !== 'undefined' && dockRef.value) {
+          resizeObserver = new ResizeObserver(() => updatePill());
+          resizeObserver.observe(dockRef.value);
+        }
+      });
+
+      onBeforeUnmount(() => {
+        window.removeEventListener('resize', handleResize);
+        if (resizeObserver) {
+          resizeObserver.disconnect();
+          resizeObserver = null;
+        }
+      });
+
+      const go = (name) => {
+        ctx.stores.ui.asideShow = false;
+        ctx.stores.ui.accountShow = false;
+        const currentName = ctx.router.currentRoute.value?.name;
+
+        if (name === 'manage') {
+          const allowed = permittedManageItems.value;
+          if (!allowed.length) return;
+          const saved = lastManageRoute.value;
+          const target = saved && allowed.some((item) => item.name === saved)
+            ? saved
+            : allowed[0].name;
+          if (currentName !== target) {
+            ctx.router.push({ name: target }).catch(() => {});
+          }
+          return;
+        }
+
+        if (name === 'email') {
+          const saved = lastMailRoute.value;
+          const canSend = ctx.utils.hasPerm('email:send');
+          const target = (saved && TABBAR_MAIL_ROUTES.has(saved) && ((saved !== 'send' && saved !== 'draft') || canSend))
+            ? saved
+            : 'email';
+          if (currentName !== target) {
+            ctx.router.push({ name: target }).catch(() => {});
+          }
+          return;
+        }
+
+        if (currentName !== name) {
+          ctx.router.push({ name }).catch(() => {});
+        }
+      };
+
+      return () => {
+        if (!showTabbar.value) return null;
+        const isDark = Boolean(ctx.stores.ui.dark);
+        const unreadTotal = Number(ctx.stores.unread?.total || 0);
+
+        return h(
+          'div',
+          {
+            class: ['mobile-tabbar-layer', 'wise-mobile-tabbar-host', { 'is-dark': isDark }]
+          },
+          [
+            h('div', { class: 'mobile-tabbar-scrim', 'aria-hidden': 'true' }),
+            h(
+              'nav',
+              {
+                ref: dockRef,
+                class: ['mobile-tabbar', { 'is-pressing': isPressing.value }],
+                'aria-label': 'Primary navigation',
+                onPointerdown: () => { isPressing.value = true; },
+                onPointerup: () => { isPressing.value = false; },
+                onPointercancel: () => { isPressing.value = false; },
+                onPointerleave: () => { isPressing.value = false; }
+              },
+              [
+                h('div', {
+                  class: 'liquid-active-pill',
+                  'aria-hidden': 'true',
+                  style: {
+                    display: pillStyle.visible ? 'block' : 'none',
+                    width: `${pillStyle.width}px`,
+                    transform: `translate3d(${pillStyle.left}px, 0, 0)`
+                  }
+                }),
+                ...visibleTabs.value.map((tab) =>
+                  h(
+                    'button',
+                    {
+                      key: tab.name,
+                      ref: (el) => setTabRef(tab.name, el),
+                      type: 'button',
+                      class: ['tab-item', { active: activeTabName.value === tab.name }],
+                      onClick: () => go(tab.name)
+                    },
+                    [
+                      h('span', { class: 'tab-icon-wrap' }, [
+                        h('svg', {
+                          class: 'wise-icon',
+                          width: 20,
+                          height: 20,
+                          viewBox: '0 0 24 24',
+                          fill: 'none',
+                          'aria-hidden': 'true',
+                          'data-wise-icon': tab.wiseIcon,
+                          innerHTML: WISE_ICONS[tab.wiseIcon]
+                        }),
+                        tab.name === 'email' && unreadTotal > 0
+                          ? h('span', { class: 'tab-badge' }, unreadTotal > 99 ? '99+' : String(unreadTotal))
+                          : null
+                      ]),
+                      h('span', { class: 'tab-label' }, getTabLabel(tab))
+                    ]
+                  )
+                )
+              ]
+            )
+          ]
+        );
+      };
+    }
+  });
 
   return {
+    views: {
+      'mobile-subnav': WiseMobileSubnavEmpty,
+      'mobile-tabbar': WiseMobileTabbar
+    },
     setup() {
       const rootEl = document.documentElement;
       rootEl.setAttribute('data-ui-theme', 'wise');
@@ -499,7 +737,7 @@ export default function defineWiseTheme(ctx) {
             }
           });
 
-          // 10. Mobile bottom tabbar icons
+          // 10. Mobile bottom tabbar icons & first-paint mobile page title sync
           document.querySelectorAll('.mobile-tabbar-dock .tab-item').forEach((tab) => {
             const label = tab.querySelector('.tab-label')?.textContent?.trim();
             const svg = tab.querySelector('.tab-icon-wrap svg');
@@ -509,6 +747,8 @@ export default function defineWiseTheme(ctx) {
               applyWiseSvg(svg, iconName, 21);
             }
           });
+
+          syncRouteDecorations();
         } finally {
           isSyncing = false;
         }

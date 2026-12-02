@@ -14,8 +14,8 @@ const ALLOWED_EXTS = new Set([
 	'.woff', '.woff2', '.ttf', '.otf'
 ]);
 const ALLOWED_SLOTS = new Set([
-	'layout', 'aside', 'header', 'login', 'email',
-	'content', 'star', 'trash', 'send', 'draft', '404'
+	'layout', 'aside', 'header', 'mobile-subnav', 'mobile-tabbar',
+	'login', 'email', 'content', 'star', 'trash', 'send', 'draft', '404'
 ]);
 const ALLOWED_WIDGETS = new Set(['app-root', 'header-extra', 'login-extra']);
 const CSS_VAR_KEY_REGEX = /^--[a-zA-Z0-9_-]{1,64}$/;

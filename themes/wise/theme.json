@@ -1,7 +1,7 @@
 {
   "id": "wise",
   "name": "Wise UI",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "specVersion": 1,
   "author": "Dovailo",
   "description": "灵感源自 Wise 与 iOS 的极简高对比度界面：零阴影纯色画布、随强调色和谐调制的浅/深色表面、全胶囊按钮与 iOS 弹性动效。",
@@ -40,6 +40,9 @@
       "--aside-backgound": "#111112"
     }
   },
-  "slots": [],
+  "slots": [
+    "mobile-subnav",
+    "mobile-tabbar"
+  ],
   "widgets": []
 }
