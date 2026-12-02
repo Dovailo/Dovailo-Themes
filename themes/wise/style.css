@@ -3525,19 +3525,48 @@ html[data-ui-theme="wise"] .el-table .el-table__body-wrapper tbody tr:first-chil
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    padding: 2px 18px 12px !important;
-    gap: 8px !important;
+    padding: 4px 16px 12px !important;
+    gap: 10px 8px !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box > .header-actions .mobile-hide-refresh,
+  html[data-ui-theme="wise"] .perm-box > .header-actions .mobile-hide-refresh,
+  html[data-ui-theme="wise"] .reg-key > .header-actions .mobile-hide-refresh {
+    display: none !important;
   }
 
   html[data-ui-theme="wise"] .user-box > .header-actions .search {
-    flex: 1 1 140px !important;
-    min-width: 120px !important;
+    order: 1 !important;
+    flex: 1 1 calc(100% - 102px) !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box > .header-actions .search .search-input {
+    width: 100% !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box > .header-actions .status-select {
+    order: 2 !important;
+    flex-shrink: 0 !important;
+    width: 92px !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box > .header-actions > svg.icon,
+  html[data-ui-theme="wise"] .user-box > .header-actions > .icon {
+    order: 3 !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box .scrollbar,
+  html[data-ui-theme="wise"] .perm-box .perm-scrollbar {
+    padding: 4px 12px calc(104px + var(--safe-bottom)) !important;
   }
 
   html[data-ui-theme="wise"] .user-box .el-table,
   html[data-ui-theme="wise"] .perm-box .el-table {
     display: block !important;
     width: 100% !important;
+    max-width: 100% !important;
   }
 
   html[data-ui-theme="wise"] .user-box .el-table .el-table__header-wrapper,
@@ -3545,9 +3574,24 @@ html[data-ui-theme="wise"] .el-table .el-table__body-wrapper tbody tr:first-chil
     margin-bottom: 8px !important;
   }
 
+  html[data-ui-theme="wise"] .user-box .el-table th.el-table__cell .cell,
+  html[data-ui-theme="wise"] .user-box .el-table td.el-table__cell .cell,
+  html[data-ui-theme="wise"] .perm-box .el-table th.el-table__cell .cell,
+  html[data-ui-theme="wise"] .perm-box .el-table td.el-table__cell .cell {
+    padding: 0 6px !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+
+  html[data-ui-theme="wise"] .user-box .el-table .el-table-column--selection .cell {
+    padding: 0 4px !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
   html[data-ui-theme="wise"] .user-box .el-table td.el-table__cell,
   html[data-ui-theme="wise"] .perm-box .el-table td.el-table__cell {
-    padding: 12px 0 !important;
+    padding: 11px 0 !important;
   }
 
   html[data-ui-theme="wise"] .user-box .el-table .el-button--small,
@@ -3576,11 +3620,27 @@ html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-editor-con
 html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-sidebar-wrap,
 html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-edit-area,
 html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-edit-area__iframe,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-editor-header,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-toolbar,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-toolbar--scrolling,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-toolbar__overflow,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-toolbar__group,
 html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-toolbar-overlord,
 html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-toolbar__primary,
 html[data-ui-theme="wise"] .send:not(.email-row) .write-box .button-item {
   background: var(--wise-canvas) !important;
   background-color: var(--wise-canvas) !important;
+  background-image: none !important;
+}
+
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-tbtn:not(:hover):not(:active):not(.tox-tbtn--enabled):not(.tox-tbtn--active):not(.tox-tbtn--select),
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-tbtn:focus:not(:hover):not(.tox-tbtn--enabled):not(.tox-tbtn--select),
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-tbtn--disabled,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-tbtn:disabled,
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-split-button:not(:hover):not(.tox-tbtn--enabled),
+html[data-ui-theme="wise"] .send:not(.email-row) .write-box .tox .tox-split-button:focus {
+  background: transparent !important;
+  background-color: transparent !important;
 }
 
 html[data-ui-theme="wise"] .send:not(.email-row) .write-box .el-input-tag,

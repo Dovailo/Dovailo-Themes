@@ -25,7 +25,9 @@ const WISE_PROPS = [
   '--wise-surface-elevated',
   '--wise-ink',
   '--wise-body',
-  '--wise-mute'
+  '--wise-mute',
+  '--el-bg-color',
+  '--el-bg-color-page'
 ];
 
 const MAIL_ROUTES = new Set(['email', 'content', 'send', 'draft', 'star', 'trash', 'all-email']);
@@ -172,6 +174,8 @@ function applyWisePalette(accentValue, isDark) {
 
   const canvas = root.getPropertyValue('--wise-canvas').trim();
   if (canvas) {
+    root.setProperty('--el-bg-color', canvas);
+    root.setProperty('--el-bg-color-page', canvas);
     document.getElementById('theme-color-meta')?.setAttribute('content', canvas);
   }
 }
@@ -193,6 +197,11 @@ export default function defineWiseTheme(ctx) {
   // Empty replacement for mobile-subnav in Wise mobile layout (folders & admin live in hamburger drawer)
   const WiseMobileSubnavEmpty = defineComponent({
     name: 'WiseMobileSubnavEmpty',
+    inheritAttrs: false,
+    props: {
+      sdk: { type: Object, default: null },
+      fallback: { type: [Object, Function], default: null }
+    },
     setup() {
       return () => null;
     }
@@ -201,6 +210,11 @@ export default function defineWiseTheme(ctx) {
   // Authentic Wise 3-tab flat floating pill mobile tabbar (Mail / Manage / Settings)
   const WiseMobileTabbar = defineComponent({
     name: 'WiseMobileTabbar',
+    inheritAttrs: false,
+    props: {
+      sdk: { type: Object, default: null },
+      fallback: { type: [Object, Function], default: null }
+    },
     setup() {
       const dockRef = ref(null);
       const isPressing = ref(false);
@@ -258,16 +272,23 @@ export default function defineWiseTheme(ctx) {
         const dockEl = dockRef.value;
         const activeEl = tabRefs.get(activeTabName.value);
         if (!dockEl || !activeEl) {
-          pillStyle.visible = false;
+          if (pillStyle.visible) pillStyle.visible = false;
           return;
         }
-        pillStyle.left = activeEl.offsetLeft;
-        pillStyle.width = activeEl.offsetWidth;
-        pillStyle.visible = activeEl.offsetWidth > 0;
+        const nextLeft = activeEl.offsetLeft;
+        const nextWidth = activeEl.offsetWidth;
+        const nextVisible = nextWidth > 0;
+        if (pillStyle.left !== nextLeft) pillStyle.left = nextLeft;
+        if (pillStyle.width !== nextWidth) pillStyle.width = nextWidth;
+        if (pillStyle.visible !== nextVisible) pillStyle.visible = nextVisible;
       };
 
       const scheduleUpdatePill = () => {
         nextTick(() => {
+          if (resizeObserver && dockRef.value) {
+            resizeObserver.disconnect();
+            resizeObserver.observe(dockRef.value);
+          }
           updatePill();
           requestAnimationFrame(updatePill);
         });
@@ -423,6 +444,27 @@ export default function defineWiseTheme(ctx) {
       rootEl.setAttribute('data-ui-theme', 'wise');
       rootEl.setAttribute('data-theme-mobile-drawer', 'true');
 
+      // Load Inter webfont (weights 400..900) purely on the frontend, matching origin/wise_ui
+      const injectedFontLinks = [];
+      const addHeadLink = (attrs) => {
+        const selector = attrs.href ? `link[rel="${attrs.rel}"][href="${attrs.href}"]` : '';
+        if (selector && document.head.querySelector(selector)) return;
+        const link = document.createElement('link');
+        link.setAttribute('data-wise-font', '1');
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === true) link.setAttribute(k, '');
+          else if (v !== false && v != null) link.setAttribute(k, String(v));
+        }
+        document.head.appendChild(link);
+        injectedFontLinks.push(link);
+      };
+      addHeadLink({ rel: 'preconnect', href: 'https://fonts.googleapis.com' });
+      addHeadLink({ rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: true });
+      addHeadLink({
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap'
+      });
+
       // Track every DOM mutation so cleanup() restores everything 100% cleanly
       const patchedSvgs = new Map();
       const addedClasses = new Map();
@@ -525,7 +567,14 @@ export default function defineWiseTheme(ctx) {
         return false;
       };
 
+      let cachedLabelLocale = null;
+      let cachedMenuLabelMap = null;
+
       const buildMenuLabelMap = () => {
+        const locale = ctx.i18n.locale;
+        if (cachedMenuLabelMap && cachedLabelLocale === locale) {
+          return cachedMenuLabelMap;
+        }
         const map = new Map();
         const pairs = [
           ['inbox', 'inbox'],
@@ -540,15 +589,19 @@ export default function defineWiseTheme(ctx) {
           ['permissions', 'roles'],
           ['inviteCode', 'invite-key'],
           ['SystemSettings', 'sys-settings'],
-          ['tabMail', 'inbox'],
           ['tabStarred', 'star'],
           ['tabSettings', 'settings'],
           ['manage', 'manage']
         ];
         for (const [key, icon] of pairs) {
+          if (typeof ctx.i18n.te === 'function' && !ctx.i18n.te(key)) continue;
           const text = String(ctx.i18n.t(key) || '').trim();
           if (text) map.set(text, icon);
         }
+        map.set('邮件', 'inbox');
+        map.set('Mail', 'inbox');
+        cachedLabelLocale = locale;
+        cachedMenuLabelMap = map;
         return map;
       };
 
@@ -808,6 +861,7 @@ export default function defineWiseTheme(ctx) {
 
           syncRouteDecorations();
         } finally {
+          if (observer) observer.takeRecords();
           isSyncing = false;
         }
       };
@@ -842,7 +896,12 @@ export default function defineWiseTheme(ctx) {
             titleEl.appendChild(document.createElement('h1'));
           }
           const h1 = titleEl.querySelector('h1');
-          if (h1) h1.textContent = ctx.i18n.t(titleKey);
+          const nextTitle = (typeof ctx.i18n.te === 'function' && !ctx.i18n.te(titleKey))
+            ? String(titleKey)
+            : String(ctx.i18n.t(titleKey));
+          if (h1 && h1.textContent !== nextTitle) {
+            h1.textContent = nextTitle;
+          }
           if (!titleEl.isConnected) {
             const subnav = layoutMain.querySelector('.mobile-subnav');
             const header = layoutMain.querySelector('.layout-header');
@@ -883,7 +942,6 @@ export default function defineWiseTheme(ctx) {
         () => [ctx.router.currentRoute.value?.fullPath, ctx.i18n.locale],
         async () => {
           await nextTick();
-          syncRouteDecorations();
           syncAllIconsAndShell();
           triggerViewEnterAnim();
         },
@@ -957,6 +1015,10 @@ export default function defineWiseTheme(ctx) {
 
         rootEl.removeAttribute('data-ui-theme');
         rootEl.removeAttribute('data-theme-mobile-drawer');
+        for (const link of injectedFontLinks) {
+          link.remove();
+        }
+        injectedFontLinks.length = 0;
         for (const prop of WISE_PROPS) {
           rootEl.style.removeProperty(prop);
         }
