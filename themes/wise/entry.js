@@ -675,12 +675,140 @@ export default function defineWiseTheme(ctx) {
     }
   });
 
+  // Authentic Wise Portrait Mobile Role Controls (+ Add pill)
+  const WiseMobileRoleControls = defineComponent({
+    name: 'WiseMobileRoleControls',
+    inheritAttrs: false,
+    props: {
+      sdk: { type: Object, default: null },
+      fallback: { type: [Object, Function], default: null },
+      onOpenAddRole: { type: Function, default: null }
+    },
+    setup(props) {
+      const plusIcon = () => h('svg', {
+        class: 'wise-icon',
+        width: 15,
+        height: 15,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        'aria-hidden': 'true',
+        'data-wise-icon': 'plus',
+        innerHTML: WISE_ICONS.plus
+      });
+
+      return () => h('div', { class: 'wise-mobile-only wise-mobile-role-controls' }, [
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'wise-add-pill',
+            onClick: () => props.onOpenAddRole?.()
+          },
+          [plusIcon(), h('span', null, ctx.i18n.t('add'))]
+        )
+      ]);
+    }
+  });
+
+  // Authentic Wise Portrait Mobile Open Role List (shield ring + role name/default pill + description + more menu)
+  const WiseMobileRoleList = defineComponent({
+    name: 'WiseMobileRoleList',
+    inheritAttrs: false,
+    props: {
+      sdk: { type: Object, default: null },
+      fallback: { type: [Object, Function], default: null },
+      roles: { type: Array, default: () => [] },
+      onOpenRoleSet: { type: Function, default: null },
+      onSetDef: { type: Function, default: null },
+      onDelRole: { type: Function, default: null }
+    },
+    setup(props) {
+      const ElDropdown = ctx.components?.ElDropdown;
+      const ElDropdownMenu = ctx.components?.ElDropdownMenu;
+      const ElDropdownItem = ctx.components?.ElDropdownItem;
+
+      const makeIcon = (name, size) => h('svg', {
+        class: 'wise-icon',
+        width: size,
+        height: size,
+        viewBox: '0 0 24 24',
+        fill: 'none',
+        'aria-hidden': 'true',
+        'data-wise-icon': name,
+        innerHTML: WISE_ICONS[name] || ''
+      });
+
+      return () => {
+        const list = Array.isArray(props.roles) ? props.roles : [];
+        return h(
+          'div',
+          { class: 'wise-mobile-only wise-mobile-list' },
+          list.map((row) => {
+            const titleChildren = [h('span', null, row.name)];
+            if (row.isDefault) {
+              titleChildren.push(h('span', { class: 'wise-mini-pill is-accent' }, ctx.i18n.t('default')));
+            }
+
+            const actionNode = (ElDropdown && ElDropdownMenu && ElDropdownItem)
+              ? h(
+                  ElDropdown,
+                  { trigger: 'click', placement: 'bottom-end' },
+                  {
+                    default: () => h(
+                      'button',
+                      {
+                        type: 'button',
+                        class: 'wise-circle-tool',
+                        'aria-label': ctx.i18n.t('action')
+                      },
+                      [makeIcon('more', 17)]
+                    ),
+                    dropdown: () => h(ElDropdownMenu, null, () => [
+                      h(ElDropdownItem, { onClick: () => props.onOpenRoleSet?.(row) }, () => ctx.i18n.t('change')),
+                      h(ElDropdownItem, { onClick: () => props.onSetDef?.(row) }, () => ctx.i18n.t('default')),
+                      h(ElDropdownItem, { onClick: () => props.onDelRole?.(row) }, () => ctx.i18n.t('delete'))
+                    ])
+                  }
+                )
+              : null;
+
+            return h(
+              'div',
+              {
+                key: row.roleId ?? row.name,
+                class: 'wise-mobile-row',
+                onClick: () => props.onOpenRoleSet?.(row)
+              },
+              [
+                h('div', { class: 'wise-mobile-icon-ring' }, [makeIcon('roles', 19)]),
+                h('div', { class: 'wise-mobile-row-body' }, [
+                  h('div', { class: 'wise-mobile-row-title' }, titleChildren),
+                  h('div', { class: 'wise-mobile-row-meta' }, row.description || `#${row.sort}`)
+                ]),
+                h(
+                  'div',
+                  {
+                    class: 'wise-mobile-row-action',
+                    onClick: (e) => e.stopPropagation()
+                  },
+                  actionNode ? [actionNode] : []
+                )
+              ]
+            );
+          })
+        );
+      };
+    }
+  });
+
   return {
     views: {
       'mobile-subnav': WiseMobileSubnavEmpty,
       'mobile-tabbar': WiseMobileTabbar,
       'user-mobile-controls': WiseMobileUserControls,
-      'user-mobile-list': WiseMobileUserList
+      'user-mobile-list': WiseMobileUserList,
+      'role-mobile-controls': WiseMobileRoleControls,
+      'role-mobile-list': WiseMobileRoleList
     },
     setup() {
       const rootEl = document.documentElement;

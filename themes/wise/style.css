@@ -2042,6 +2042,7 @@ html[data-ui-theme=wise] .settings-page .setting-row,
 html[data-ui-theme=wise] .settings-page .setting-item,
 html[data-ui-theme=wise] .settings-container .setting-row,
 html[data-ui-theme=wise] .settings-container .setting-item {
+  border-top: none !important;
   border-bottom: none !important;
   padding: 13px 0 !important;
   min-height: 52px;
@@ -2277,9 +2278,12 @@ html[data-ui-theme=wise] .settings-container .passkey-badge {
   color: var(--wise-ink) !important;
 }
 html[data-ui-theme=wise] .settings-page .theme-block,
-html[data-ui-theme=wise] .settings-container .theme-block {
+html[data-ui-theme=wise] .settings-page .accent-block,
+html[data-ui-theme=wise] .settings-container .theme-block,
+html[data-ui-theme=wise] .settings-container .accent-block {
   padding: 16px 0 !important;
   border-top: none !important;
+  border-bottom: none !important;
 }
 html[data-ui-theme=wise] .settings-page .theme-block .row-label,
 html[data-ui-theme=wise] .settings-container .theme-block .row-label {
@@ -3546,49 +3550,10 @@ html[data-ui-theme="wise"] .el-table .el-table__body-wrapper tbody tr:first-chil
   border-top: none !important;
 }
 
-/* Mobile Roles table & Wise native mobile Users polish */
+/* Wise native mobile Users & Roles polish */
 @media (max-width: 767px) {
-  html[data-ui-theme="wise"] .perm-box > .header-actions {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    padding: 4px 16px 12px !important;
-    gap: 10px 8px !important;
-  }
-
-  html[data-ui-theme="wise"] .perm-box > .header-actions .mobile-hide-refresh,
   html[data-ui-theme="wise"] .reg-key > .header-actions .mobile-hide-refresh {
     display: none !important;
-  }
-
-  html[data-ui-theme="wise"] .perm-box .perm-scrollbar {
-    padding: 4px 12px calc(104px + var(--safe-bottom)) !important;
-  }
-
-  html[data-ui-theme="wise"] .perm-box .el-table {
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  html[data-ui-theme="wise"] .perm-box .el-table .el-table__header-wrapper {
-    margin-bottom: 8px !important;
-  }
-
-  html[data-ui-theme="wise"] .perm-box .el-table th.el-table__cell .cell,
-  html[data-ui-theme="wise"] .perm-box .el-table td.el-table__cell .cell {
-    padding: 0 6px !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-  }
-
-  html[data-ui-theme="wise"] .perm-box .el-table td.el-table__cell {
-    padding: 11px 0 !important;
-  }
-
-  html[data-ui-theme="wise"] .perm-box .el-table .el-button--small {
-    padding: 0 10px !important;
-    min-width: 0 !important;
   }
 
   html[data-ui-theme="wise"] .wise-mobile-user-controls .wise-filter-pills {
@@ -3599,16 +3564,13 @@ html[data-ui-theme="wise"] .el-table .el-table__body-wrapper tbody tr:first-chil
     padding: 0 13px !important;
   }
 
-  html[data-ui-theme="wise"] .wise-mobile-user-controls .wise-add-pill {
+  html[data-ui-theme="wise"] .wise-mobile-user-controls .wise-add-pill,
+  html[data-ui-theme="wise"] .wise-mobile-role-controls .wise-add-pill {
     padding: 0 14px !important;
   }
 
   html[data-ui-theme="wise"] .wise-mobile-user-controls .wise-mobile-search-input .el-input__wrapper {
     box-shadow: none !important;
-  }
-
-  html[data-ui-theme="wise"] .user-box .scrollbar {
-    padding: 4px 14px calc(104px + var(--safe-bottom)) !important;
   }
 }
 
