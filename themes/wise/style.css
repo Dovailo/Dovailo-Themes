@@ -1,0 +1,3224 @@
+@charset "UTF-8";
+/* ==========================================================================
+   Dovailo — Wise Unified Design Tokens, iOS Motion Curves & Primitives
+   - Accent-harmonized subtle canvas & soft surfaces (set via theme-color.js)
+   - Zero shadows, zero glows, zero glassmorphism
+   - Crisp circular icon rings, full-pill CTAs, seamless split buttons
+   - Authentic 50x28 iOS circular-thumb switches & clean rounded select menus
+   - Apple iOS / Wise spring motion curves everywhere
+   ========================================================================== */
+html[data-ui-theme=wise] {
+  --wise-border: color-mix(in srgb, var(--wise-ink, #0E0F0F) 8%, transparent);
+  --wise-border-ring: color-mix(in srgb, var(--wise-ink, #0E0F0F) 14%, transparent);
+  --wise-border-strong: color-mix(in srgb, var(--wise-ink, #0E0F0F) 24%, transparent);
+  --wise-border-ink: var(--wise-ink, #0E0F0F);
+  --wise-page-max: 860px;
+  --wise-wide-max: 1140px;
+  --wise-ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --wise-ios-spring: cubic-bezier(0.22, 1.06, 0.36, 1);
+  --wise-ios-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --wise-display-font: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --wise-radius-sm: 8px;
+  --wise-radius-md: 12px;
+  --wise-radius-lg: 18px;
+  --wise-radius-xl: 22px;
+  --wise-radius-2xl: 28px;
+  --wise-radius-pill: 9999px;
+  --el-bg-color: var(--wise-canvas);
+  --el-bg-color-page: var(--wise-canvas);
+  --el-bg-color-overlay: var(--wise-surface-elevated, var(--wise-canvas));
+  --el-text-color-primary: var(--wise-ink);
+  --el-text-color-regular: var(--wise-body);
+  --el-text-color-secondary: var(--wise-mute);
+  --el-text-color-placeholder: var(--wise-mute);
+  --el-border-color: var(--wise-border-ring);
+  --el-border-color-light: var(--wise-border);
+  --el-border-color-lighter: color-mix(in srgb, var(--wise-ink, #0E0F0F) 6%, transparent);
+  --el-fill-color-light: var(--wise-canvas-soft);
+  --el-fill-color-lighter: var(--wise-canvas-soft);
+  --el-fill-color-blank: var(--wise-canvas);
+  --el-color-success: #2EAD4B;
+  --el-color-warning: #B86700;
+  --el-color-danger: #D03238;
+  --extra-light-fill: var(--wise-canvas-soft);
+  --settings-page-background: var(--wise-canvas);
+  --light-ill: var(--wise-canvas-soft);
+  --light-border: var(--wise-border);
+  --light-border-color: var(--wise-border);
+  --base-border-color: var(--wise-border-ring);
+  --dark-border: var(--wise-border-strong);
+  --base-fill: var(--wise-canvas-soft);
+  --regular-text-color: var(--wise-body);
+  --secondary-text-color: var(--wise-mute);
+  --form-desc-color: var(--wise-mute);
+  --header-actions-border: none;
+  --aside-backgound: var(--wise-canvas);
+  --aside-bg-gradient: var(--wise-canvas);
+  --aside-menu-active-background: var(--wise-canvas-soft);
+  --aside-right-border: none;
+  --account-panel-background: var(--wise-canvas);
+  --account-card-background: var(--wise-canvas-soft);
+  --choose-account-background: var(--wise-canvas);
+  --email-scroll-content-color: var(--wise-mute);
+  --email-hover-background: var(--wise-canvas-soft);
+  --email-right-click-background: #FFF6CC;
+  --loadding-background: color-mix(in srgb, var(--wise-canvas) 88%, transparent);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-feature-settings: "calt" 1;
+}
+html[data-ui-theme=wise] body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-feature-settings: "calt" 1;
+  background: var(--wise-canvas);
+  color: var(--wise-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-ui-theme=wise].dark {
+  --wise-border: color-mix(in srgb, var(--wise-ink, #F3F4F5) 9%, transparent);
+  --wise-border-ring: color-mix(in srgb, var(--wise-ink, #F3F4F5) 16%, transparent);
+  --wise-border-strong: color-mix(in srgb, var(--wise-ink, #F3F4F5) 26%, transparent);
+  --wise-border-ink: var(--wise-ink, #F3F4F5);
+  --el-bg-color: var(--wise-canvas);
+  --el-bg-color-page: var(--wise-canvas);
+  --el-bg-color-overlay: var(--wise-surface-elevated, var(--wise-canvas-soft));
+  --el-text-color-primary: var(--wise-ink);
+  --el-text-color-regular: var(--wise-body);
+  --el-text-color-secondary: var(--wise-mute);
+  --el-text-color-placeholder: var(--wise-mute);
+  --el-border-color: var(--wise-border-ring);
+  --el-border-color-light: var(--wise-border);
+  --el-border-color-lighter: color-mix(in srgb, var(--wise-ink, #F3F4F5) 6%, transparent);
+  --el-fill-color-blank: var(--wise-canvas);
+  --el-fill-color-light: var(--wise-canvas-soft);
+  --el-fill-color-lighter: var(--wise-canvas-soft);
+  --el-fill-color: var(--wise-canvas-muted);
+  --el-fill-color-darker: var(--wise-canvas);
+  --extra-light-fill: var(--wise-canvas-soft);
+  --settings-page-background: var(--wise-canvas);
+  --light-ill: var(--wise-canvas-soft);
+  --light-border: var(--wise-border);
+  --light-border-color: var(--wise-border);
+  --base-border-color: var(--wise-border-ring);
+  --dark-border: var(--wise-border-strong);
+  --base-fill: var(--wise-canvas-soft);
+  --regular-text-color: var(--wise-body);
+  --secondary-text-color: var(--wise-mute);
+  --form-desc-color: var(--wise-mute);
+  --aside-backgound: var(--wise-canvas);
+  --aside-bg-gradient: var(--wise-canvas);
+  --aside-menu-active-background: var(--wise-canvas-soft);
+  --account-panel-background: var(--wise-canvas);
+  --account-card-background: var(--wise-canvas-soft);
+  --choose-account-background: var(--wise-canvas-muted);
+  --email-scroll-content-color: var(--wise-mute);
+  --email-hover-background: var(--wise-canvas-soft);
+  --email-right-click-background: rgba(255, 219, 94, 0.14);
+  --loadding-background: color-mix(in srgb, var(--wise-canvas) 88%, transparent);
+}
+
+/* ==========================================================================
+   Global Wise Primitives & Apple iOS Motion System
+   ========================================================================== */
+html[data-ui-theme=wise] {
+  /* Full-pill Wise Buttons (100% custom accent driven, generous proportions, zero shadow) */
+  /* Seamless unified Wise pill for split buttons (e.g. Compose Send + dropdown caret) */
+  /* Inputs & Selects — crisp flat border, zero glow ring */
+  /* Generous Wise pill stepper with circular tactile +/- buttons */
+  /* Authentic 50x28 circular-thumb iOS Switch */
+  /* Dialogs & Message Boxes — iOS spring presentation, flat crisp border */
+  /* ==================== Genuine iOS Spring Transitions & Clip-Free Rounded Menus ==================== */
+  /* Replace Element Plus's crude scaleY el-zoom-in-top with iOS spring scale+translate */
+  /* Unified Borderless Wise Ledger Table */
+  /* View entrance iOS motion */
+}
+html[data-ui-theme=wise] .el-button {
+  border-radius: var(--wise-radius-pill) !important;
+  min-height: 38px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  box-shadow: none !important;
+  transition: background-color 180ms var(--wise-ios-ease), border-color 180ms var(--wise-ios-ease), color 180ms var(--wise-ios-ease), transform 180ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .el-button.el-button--small {
+  min-height: 34px;
+  height: auto;
+  padding: 6px 15px;
+  font-size: 13px;
+}
+html[data-ui-theme=wise] .el-button.is-text, html[data-ui-theme=wise] .el-button.is-link {
+  min-height: 32px;
+  padding: 6px 12px;
+}
+html[data-ui-theme=wise] .el-button:active:not(.is-disabled) {
+  transform: scale(0.96);
+}
+html[data-ui-theme=wise] .el-button-group {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--wise-radius-pill);
+  overflow: hidden;
+}
+html[data-ui-theme=wise] .el-button-group > .el-button {
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+html[data-ui-theme=wise] .el-button-group > .el-button:first-child {
+  border-top-left-radius: var(--wise-radius-pill) !important;
+  border-bottom-left-radius: var(--wise-radius-pill) !important;
+  padding-left: 18px;
+  padding-right: 13px;
+}
+html[data-ui-theme=wise] .el-button-group > .el-button:last-child {
+  border-top-right-radius: var(--wise-radius-pill) !important;
+  border-bottom-right-radius: var(--wise-radius-pill) !important;
+  padding-left: 10px;
+  padding-right: 13px;
+}
+html[data-ui-theme=wise] .el-button-group > .el-button:only-child {
+  border-radius: var(--wise-radius-pill) !important;
+}
+html[data-ui-theme=wise] .el-button-group .el-dropdown__caret-button {
+  border-left: none !important;
+}
+html[data-ui-theme=wise] .el-button-group .el-dropdown__caret-button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  height: auto !important;
+  background: color-mix(in srgb, var(--accent-on-primary, #FFFFFF) 28%, transparent) !important;
+  opacity: 1 !important;
+}
+html[data-ui-theme=wise] .el-button--primary:not(.is-plain):not(.is-text):not(.is-link) {
+  background: var(--el-color-primary) !important;
+  border-color: transparent !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+}
+html[data-ui-theme=wise] .el-button--primary:not(.is-plain):not(.is-text):not(.is-link):hover:not(.is-disabled) {
+  background: var(--accent-hover, var(--el-color-primary-dark-2)) !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+}
+html[data-ui-theme=wise] .el-button--primary.is-plain {
+  background: var(--accent-pale) !important;
+  border-color: transparent !important;
+  color: var(--accent-deep, var(--el-color-primary)) !important;
+}
+html[data-ui-theme=wise] .el-button--primary.is-plain:hover:not(.is-disabled) {
+  background: var(--accent-pale-hover) !important;
+  color: var(--accent-deep, var(--el-color-primary)) !important;
+}
+html[data-ui-theme=wise] .el-button--default:not(.is-text):not(.is-link) {
+  background: var(--wise-canvas-soft);
+  border: 1px solid var(--wise-border-ring);
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .el-button--default:not(.is-text):not(.is-link):hover:not(.is-disabled) {
+  background: var(--wise-canvas-muted);
+  border-color: var(--wise-border-strong);
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .el-button--danger.is-plain {
+  background: #FDECEC !important;
+  border: 1px solid rgba(208, 50, 56, 0.16) !important;
+  color: #A72027 !important;
+}
+html[data-ui-theme=wise] .el-button--danger.is-plain:hover:not(.is-disabled) {
+  background: #FAD8D8 !important;
+}
+html[data-ui-theme=wise].dark .el-button--danger.is-plain {
+  background: rgba(239, 68, 68, 0.16) !important;
+  border: 1px solid rgba(239, 68, 68, 0.28) !important;
+  color: #FF8589 !important;
+}
+html[data-ui-theme=wise].dark .el-button--danger.is-plain:hover:not(.is-disabled) {
+  background: rgba(239, 68, 68, 0.24) !important;
+}
+html[data-ui-theme=wise] .el-input__wrapper,
+html[data-ui-theme=wise] .el-select__wrapper,
+html[data-ui-theme=wise] .el-textarea__inner {
+  border-radius: var(--wise-radius-md) !important;
+  background-color: var(--wise-canvas) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  transition: border-color 180ms var(--wise-ios-ease), background-color 180ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .el-input__wrapper:hover,
+html[data-ui-theme=wise] .el-select__wrapper:hover,
+html[data-ui-theme=wise] .el-textarea__inner:hover {
+  border-color: var(--wise-border-strong) !important;
+}
+html[data-ui-theme=wise] .el-input__wrapper.is-focus, html[data-ui-theme=wise] .el-input__wrapper.is-focused, html[data-ui-theme=wise] .el-input__wrapper:focus,
+html[data-ui-theme=wise] .el-select__wrapper.is-focus,
+html[data-ui-theme=wise] .el-select__wrapper.is-focused,
+html[data-ui-theme=wise] .el-select__wrapper:focus,
+html[data-ui-theme=wise] .el-textarea__inner.is-focus,
+html[data-ui-theme=wise] .el-textarea__inner.is-focused,
+html[data-ui-theme=wise] .el-textarea__inner:focus {
+  border-color: var(--el-color-primary) !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme=wise] .el-select__wrapper {
+  min-height: 38px !important;
+  padding: 4px 14px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  background-color: var(--wise-canvas-soft) !important;
+  font-weight: 600;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .el-select__placeholder {
+  color: var(--wise-ink) !important;
+  font-weight: 600;
+}
+html[data-ui-theme=wise] .el-input-number {
+  height: 38px !important;
+  line-height: 38px !important;
+  width: 136px !important;
+}
+html[data-ui-theme=wise] .el-input-number .el-input__wrapper {
+  height: 38px !important;
+  padding: 0 38px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  background-color: var(--wise-canvas-soft) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+}
+html[data-ui-theme=wise] .el-input-number .el-input__inner {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--wise-ink);
+  font-variant-numeric: tabular-nums;
+}
+html[data-ui-theme=wise] .el-input-number .el-input-number__decrease,
+html[data-ui-theme=wise] .el-input-number .el-input-number__increase {
+  top: 5px !important;
+  bottom: 5px !important;
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  background: var(--wise-surface-elevated, var(--wise-canvas)) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background-color 150ms var(--wise-ios-ease), transform 140ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .el-input-number .el-input-number__decrease:hover:not(.is-disabled),
+html[data-ui-theme=wise] .el-input-number .el-input-number__increase:hover:not(.is-disabled) {
+  background: var(--wise-canvas-hover) !important;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .el-input-number .el-input-number__decrease:active:not(.is-disabled),
+html[data-ui-theme=wise] .el-input-number .el-input-number__increase:active:not(.is-disabled) {
+  transform: scale(0.9);
+}
+html[data-ui-theme=wise] .el-input-number .el-input-number__decrease {
+  left: 5px !important;
+}
+html[data-ui-theme=wise] .el-input-number .el-input-number__increase {
+  right: 5px !important;
+}
+html[data-ui-theme=wise] .el-tag {
+  border-radius: var(--wise-radius-pill) !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border: none !important;
+  padding: 0 10px;
+}
+html[data-ui-theme=wise] .el-tag--primary {
+  background: var(--accent-pale) !important;
+  color: var(--accent-deep, var(--el-color-primary)) !important;
+}
+html[data-ui-theme=wise] .el-tag--success {
+  background: #E2F6D5 !important;
+  color: #054D28 !important;
+}
+html[data-ui-theme=wise] .el-tag--danger {
+  background: #FDECEC !important;
+  color: #A72027 !important;
+}
+html[data-ui-theme=wise] .el-tag--info {
+  background: var(--wise-canvas-soft) !important;
+  color: var(--wise-mute) !important;
+}
+html[data-ui-theme=wise].dark .el-tag--success {
+  background: rgba(46, 173, 75, 0.2) !important;
+  color: #6EE78F !important;
+}
+html[data-ui-theme=wise].dark .el-tag--danger {
+  background: rgba(208, 50, 56, 0.22) !important;
+  color: #FF8A8E !important;
+}
+html[data-ui-theme=wise] .el-switch {
+  --el-switch-off-color: var(--wise-canvas-muted);
+  --el-switch-on-color: var(--el-color-primary);
+  height: 30px !important;
+}
+html[data-ui-theme=wise] .el-switch .el-switch__core {
+  min-width: 50px !important;
+  height: 28px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  background: var(--wise-canvas-muted) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  transition: background-color 240ms var(--wise-ios-ease), border-color 240ms var(--wise-ios-ease) !important;
+}
+html[data-ui-theme=wise] .el-switch .el-switch__core .el-switch__action {
+  width: 22px !important;
+  height: 22px !important;
+  left: 2px !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+  transition: left 260ms var(--wise-ios-ease), transform 180ms var(--wise-ios-press) !important;
+}
+html[data-ui-theme=wise] .el-switch.is-checked .el-switch__core {
+  background: var(--el-color-primary) !important;
+  border-color: transparent !important;
+}
+html[data-ui-theme=wise] .el-switch.is-checked .el-switch__core .el-switch__action {
+  left: calc(100% - 24px) !important;
+  background: var(--accent-on-primary, #FFFFFF) !important;
+}
+html[data-ui-theme=wise] .el-switch:active:not(.is-disabled) .el-switch__core .el-switch__action {
+  transform: scale(0.92);
+}
+html[data-ui-theme=wise] .el-checkbox__inner {
+  border-radius: 6px;
+  border-color: var(--wise-border-strong);
+  transition: all 160ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .el-overlay {
+  background-color: rgba(14, 15, 12, 0.38);
+}
+html[data-ui-theme=wise] .dialog-fade-enter-active {
+  transition: opacity 240ms var(--wise-ios-ease) !important;
+}
+html[data-ui-theme=wise] .dialog-fade-leave-active {
+  transition: opacity 180ms var(--wise-ios-ease) !important;
+}
+html[data-ui-theme=wise] .el-dialog,
+html[data-ui-theme=wise] .el-message-box {
+  border-radius: var(--wise-radius-2xl) !important;
+  background: var(--wise-canvas);
+  border: 1px solid var(--wise-border-ring) !important;
+  box-shadow: none !important;
+  padding: 24px;
+  animation: wiseIosSheetIn 320ms var(--wise-ios-ease) both;
+}
+html[data-ui-theme=wise] .el-dialog__title,
+html[data-ui-theme=wise] .el-message-box__title {
+  font-family: var(--wise-display-font);
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .el-dialog__headerbtn {
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  top: 16px;
+  right: 16px;
+  background: var(--wise-canvas-soft);
+  transition: background-color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .el-dialog__headerbtn:hover {
+  background: var(--wise-canvas-muted);
+}
+html[data-ui-theme=wise] .el-dialog__headerbtn:active {
+  transform: scale(0.92);
+}
+html[data-ui-theme=wise] .el-popper.is-light,
+html[data-ui-theme=wise] .el-dropdown__popper.el-popper,
+html[data-ui-theme=wise] .el-select__popper.el-popper,
+html[data-ui-theme=wise] .el-picker__popper.el-popper {
+  border-radius: 18px !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  background: var(--wise-surface-elevated, var(--wise-canvas)) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+html[data-ui-theme=wise] .el-popper.is-light .el-popper__arrow,
+html[data-ui-theme=wise] .el-dropdown__popper.el-popper .el-popper__arrow,
+html[data-ui-theme=wise] .el-select__popper.el-popper .el-popper__arrow,
+html[data-ui-theme=wise] .el-picker__popper.el-popper .el-popper__arrow {
+  display: none !important;
+}
+html[data-ui-theme=wise] .el-select-dropdown {
+  background: transparent !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+}
+html[data-ui-theme=wise] .el-select-dropdown__wrap {
+  overflow-x: hidden !important;
+}
+html[data-ui-theme=wise] .el-select-dropdown__list {
+  padding: 6px !important;
+  margin: 0 !important;
+}
+html[data-ui-theme=wise] .el-select-dropdown__item {
+  border-radius: 11px !important;
+  height: 38px !important;
+  line-height: 38px !important;
+  padding: 0 14px !important;
+  margin: 1px 0 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--wise-ink) !important;
+  background: transparent !important;
+  transition: background-color 150ms var(--wise-ios-ease), color 150ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .el-select-dropdown__item.is-hovering, html[data-ui-theme=wise] .el-select-dropdown__item.hover, html[data-ui-theme=wise] .el-select-dropdown__item:hover {
+  background: var(--wise-canvas-soft) !important;
+}
+html[data-ui-theme=wise] .el-select-dropdown__item.is-selected, html[data-ui-theme=wise] .el-select-dropdown__item.selected {
+  background: var(--accent-pale) !important;
+  color: var(--accent-deep, var(--el-color-primary)) !important;
+  font-weight: 700 !important;
+}
+html[data-ui-theme=wise] .el-zoom-in-top-enter-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 220ms var(--wise-ios-ease), transform 280ms var(--wise-ios-spring) !important;
+  transform-origin: top center;
+}
+html[data-ui-theme=wise] .el-zoom-in-top-leave-active {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 160ms var(--wise-ios-ease), transform 180ms var(--wise-ios-ease) !important;
+  transform-origin: top center;
+}
+html[data-ui-theme=wise] .el-zoom-in-top-enter-from,
+html[data-ui-theme=wise] .el-zoom-in-top-leave-to {
+  opacity: 0 !important;
+  transform: translate3d(0, -10px, 0) scale(0.94) !important;
+}
+html[data-ui-theme=wise] .detail-dropdown.el-zoom-in-top-enter-active,
+html[data-ui-theme=wise] .detail-dropdown.el-zoom-in-top-leave-active {
+  transform-origin: top right !important;
+}
+html[data-ui-theme=wise] .detail-dropdown.el-zoom-in-top-enter-from,
+html[data-ui-theme=wise] .detail-dropdown.el-zoom-in-top-leave-to {
+  opacity: 0 !important;
+  transform: translate3d(0, -12px, 0) scale(0.92) !important;
+}
+html[data-ui-theme=wise] .el-dropdown-menu {
+  padding: 6px;
+  border-radius: 18px;
+  background: var(--wise-surface-elevated, var(--wise-canvas));
+}
+html[data-ui-theme=wise] .el-dropdown-menu__item {
+  border-radius: 11px;
+  font-weight: 600;
+  padding: 9px 14px;
+  color: var(--wise-ink);
+  transition: background-color 160ms var(--wise-ios-ease), transform 140ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .el-dropdown-menu__item:not(.is-disabled):hover, html[data-ui-theme=wise] .el-dropdown-menu__item:not(.is-disabled):focus {
+  background: var(--wise-canvas-soft);
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .el-dropdown-menu__item:not(.is-disabled):active {
+  transform: scale(0.97);
+}
+html[data-ui-theme=wise] .el-message {
+  border-radius: var(--wise-radius-pill) !important;
+  padding: 10px 18px !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  box-shadow: none !important;
+  font-weight: 600;
+}
+html[data-ui-theme=wise] .el-notification {
+  border-radius: var(--wise-radius-xl) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme=wise] .el-radio-button__inner {
+  border-radius: var(--wise-radius-pill) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  background: var(--wise-canvas);
+  color: var(--wise-ink);
+  font-weight: 600;
+  box-shadow: none !important;
+  transition: all 200ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .el-radio-button.is-active .el-radio-button__inner {
+  background: var(--wise-canvas) !important;
+  border: 1.5px solid var(--wise-border-ink) !important;
+  color: var(--wise-ink) !important;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+html[data-ui-theme=wise] .el-table {
+  --el-table-bg-color: var(--wise-canvas);
+  --el-table-tr-bg-color: var(--wise-canvas);
+  --el-table-header-bg-color: var(--wise-canvas-soft);
+  --el-table-row-hover-bg-color: var(--wise-canvas-soft);
+  --el-table-border-color: transparent;
+  --el-table-header-text-color: var(--wise-mute);
+  --el-table-text-color: var(--wise-ink);
+  background: var(--wise-canvas) !important;
+}
+html[data-ui-theme=wise] .el-table .el-table__inner-wrapper::before,
+html[data-ui-theme=wise] .el-table .el-table__inner-wrapper::after, html[data-ui-theme=wise] .el-table::before {
+  display: none !important;
+}
+html[data-ui-theme=wise] .el-table thead th.el-table__cell {
+  font-size: 12px;
+  font-weight: 700 !important;
+  letter-spacing: 0.03em;
+  padding: 12px 0;
+  border-bottom: none !important;
+  background: var(--wise-canvas-soft) !important;
+}
+html[data-ui-theme=wise] .el-table thead th.el-table__cell:first-child {
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+html[data-ui-theme=wise] .el-table thead th.el-table__cell:last-child {
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+html[data-ui-theme=wise] .el-table tbody tr.el-table__row {
+  transition: background-color 180ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .el-table tbody tr.el-table__row td.el-table__cell {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--wise-border) !important;
+  transition: background-color 180ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .el-table tbody tr.el-table__row:last-child td.el-table__cell {
+  border-bottom: none !important;
+}
+html[data-ui-theme=wise] .el-table tbody tr.el-table__row:hover td.el-table__cell {
+  background: var(--wise-canvas-soft) !important;
+}
+html[data-ui-theme=wise] .el-table tbody tr.el-table__row:hover td.el-table__cell:first-child {
+  border-top-left-radius: 14px;
+  border-bottom-left-radius: 14px;
+}
+html[data-ui-theme=wise] .el-table tbody tr.el-table__row:hover td.el-table__cell:last-child {
+  border-top-right-radius: 14px;
+  border-bottom-right-radius: 14px;
+}
+html[data-ui-theme=wise] .el-pagination {
+  gap: 4px;
+}
+html[data-ui-theme=wise] .el-pagination button,
+html[data-ui-theme=wise] .el-pagination .el-pager li {
+  border-radius: var(--wise-radius-pill) !important;
+  font-weight: 700;
+  min-width: 34px;
+  height: 34px;
+  line-height: 34px;
+  background: transparent;
+  color: var(--wise-body);
+  transition: all 180ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .el-pagination button:hover:not(.is-disabled),
+html[data-ui-theme=wise] .el-pagination .el-pager li:hover:not(.is-disabled) {
+  background: var(--wise-canvas-soft);
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .el-pagination button.is-active,
+html[data-ui-theme=wise] .el-pagination .el-pager li.is-active {
+  background: var(--el-color-primary) !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+}
+html[data-ui-theme=wise] .main-view.wise-view-entering {
+  animation: wiseIosViewEnter 260ms var(--wise-ios-ease) both;
+}
+
+@keyframes wiseIosViewEnter {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes wiseIosSheetIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+/* Universal ZERO-shadow, ZERO-glow, ZERO-gradient guarantee across ALL Wise surfaces */
+html[data-ui-theme=wise] {
+  --dovailo-grad: var(--el-color-primary) !important;
+  --dovailo-badge-grad: var(--el-color-primary) !important;
+  /* iOS spring circular selection animation for sender-avatar (zero square, zero gradient, zero glow) */
+  /* Clearly visible menu item hover highlight in dark mode + crisp dark tooltips */
+}
+html[data-ui-theme=wise] *:not(.crop-circle),
+html[data-ui-theme=wise] *::before,
+html[data-ui-theme=wise] *::after {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+html[data-ui-theme=wise] .el-checkbox__inner,
+html[data-ui-theme=wise] .el-checkbox__input.is-focus .el-checkbox__inner,
+html[data-ui-theme=wise] .el-checkbox__input.is-checked .el-checkbox__inner {
+  outline: none !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme=wise] .sender-avatar {
+  border-radius: 50% !important;
+  background: transparent !important;
+  perspective: none !important;
+}
+html[data-ui-theme=wise] .sender-avatar .avatar-flipper {
+  transform: none !important;
+  transform-style: flat !important;
+  transition: transform 180ms var(--wise-ios-press) !important;
+}
+html[data-ui-theme=wise] .sender-avatar .avatar-front {
+  border-radius: 50% !important;
+  backface-visibility: visible !important;
+  transition: opacity 200ms var(--wise-ios-ease), transform 240ms var(--wise-ios-ease) !important;
+}
+html[data-ui-theme=wise] .sender-avatar .avatar-back {
+  border-radius: 50% !important;
+  backface-visibility: visible !important;
+  background: var(--el-color-primary) !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+  opacity: 0 !important;
+  transform: scale(0.62) !important;
+  pointer-events: none;
+  transition: opacity 200ms var(--wise-ios-ease), transform 280ms var(--wise-ios-spring) !important;
+}
+html[data-ui-theme=wise] .sender-avatar.is-checked {
+  background: transparent !important;
+}
+html[data-ui-theme=wise] .sender-avatar.is-checked .avatar-flipper {
+  transform: none !important;
+}
+html[data-ui-theme=wise] .sender-avatar.is-checked .avatar-front {
+  opacity: 0 !important;
+  transform: scale(0.72) !important;
+}
+html[data-ui-theme=wise] .sender-avatar.is-checked .avatar-back {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+html[data-ui-theme=wise].dark .el-dropdown-menu__item:not(.is-disabled):hover,
+html[data-ui-theme=wise].dark .el-dropdown-menu__item:not(.is-disabled):focus,
+html[data-ui-theme=wise].dark .el-select-dropdown__item.is-hovering,
+html[data-ui-theme=wise].dark .el-select-dropdown__item.hover,
+html[data-ui-theme=wise].dark .el-select-dropdown__item:hover {
+  background: color-mix(in srgb, var(--wise-ink) 12%, transparent) !important;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise].dark .el-popper.is-dark {
+  background: var(--wise-canvas-hover) !important;
+  color: var(--wise-ink) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  border-radius: 10px !important;
+}
+html[data-ui-theme=wise].dark .el-popper.is-dark .el-popper__arrow::before {
+  background: var(--wise-canvas-hover) !important;
+  border-color: var(--wise-border-ring) !important;
+}
+
+/* ==========================================================================
+   Dovailo — Wise Unified App Shell (Desktop Web + Portrait Mobile Wise App)
+   - Pure solid canvas, ZERO liquid glass, ZERO shadows, ZERO glows
+   - iOS spring motion curves everywhere
+   ========================================================================== */
+html[data-ui-theme=wise] {
+  /* iOS Spring Drawer & Account Rail Transitions */
+  /* ==================== Top Header (Solid Pure Canvas, No Glass/Border) ==================== */
+  /* ==================== Search Pill — Fixed Desktop Collapse & Mobile Popup ==================== */
+  /* Desktop search alignment: stays anchored to left side cleanly when account rail collapses */
+  /* Mobile portrait search popup: drops neatly below header, never touches top screen edge */
+  /* ==================== User Profile Popover ==================== */
+  /* ==================== Left Sidebar & Mobile Hamburger Drawer ==================== */
+  /* ==================== Account Rail — Flat Soft-Stone Balance Cards & Exact Circular Icons ==================== */
+  /* ==================== Mobile Subnav & Flat Zero-Glass Wise 3-Tab Bottom Dock ==================== */
+  /* ==================== Wise Portrait Mobile 4-Side Uniform 18px Grid & Large Editorial Header ==================== */
+}
+html[data-ui-theme=wise] .layout,
+html[data-ui-theme=wise] .main-container,
+html[data-ui-theme=wise] .main-view {
+  background: var(--wise-canvas);
+}
+html[data-ui-theme=wise] .el-aside,
+html[data-ui-theme=wise] .aside-show,
+html[data-ui-theme=wise] .el-aside-hide {
+  transition: transform 380ms var(--wise-ios-ease) !important;
+}
+html[data-ui-theme=wise] .overlay-show,
+html[data-ui-theme=wise] .overlay-hide {
+  background: rgba(14, 15, 12, 0.34) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: opacity 280ms var(--wise-ios-ease) !important;
+}
+html[data-ui-theme=wise] .main-box-show .show,
+html[data-ui-theme=wise] .main-box-show .hide,
+html[data-ui-theme=wise] .main-box-hide .show,
+html[data-ui-theme=wise] .main-box-hide .hide {
+  transition: transform 360ms var(--wise-ios-ease), opacity 220ms var(--wise-ios-ease) !important;
+}
+html[data-ui-theme=wise] .main-box-show .block-show,
+html[data-ui-theme=wise] .main-box-show .block-hide,
+html[data-ui-theme=wise] .main-box-hide .block-show,
+html[data-ui-theme=wise] .main-box-hide .block-hide {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: rgba(14, 15, 12, 0.34) !important;
+  transition: opacity 260ms var(--wise-ios-ease) !important;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .main-box-show .show,
+  html[data-ui-theme=wise] .main-box-hide .show {
+    border-right: 1px solid var(--wise-border-ring) !important;
+    border-radius: 0 var(--wise-radius-2xl) var(--wise-radius-2xl) 0;
+    overflow: hidden;
+  }
+}
+html[data-ui-theme=wise] .layout-header {
+  background: var(--wise-canvas) !important;
+  border-bottom: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  height: 68px;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .layout-header {
+    height: calc(60px + var(--safe-top));
+    background: var(--wise-canvas) !important;
+    border-bottom: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+html[data-ui-theme=wise] .header {
+  padding-right: 20px;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .header {
+    padding: 0 12px 0 8px;
+    gap: 6px;
+  }
+}
+html[data-ui-theme=wise] .header .header-btn {
+  gap: 10px;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .header .header-btn {
+    padding-left: 4px !important;
+    gap: 10px;
+  }
+}
+html[data-ui-theme=wise] .header .hamburger-wrap {
+  width: 40px;
+  height: 40px;
+  padding: 0 !important;
+  margin-left: 14px;
+  border-radius: 50%;
+  background: var(--wise-canvas);
+  border: 1px solid var(--wise-border-ring);
+  color: var(--wise-ink);
+  transition: background-color 180ms var(--wise-ios-ease), border-color 180ms var(--wise-ios-ease), transform 180ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .header .hamburger-wrap:hover {
+  background: var(--wise-canvas-soft);
+  border-color: var(--wise-border-strong);
+}
+html[data-ui-theme=wise] .header .hamburger-wrap:active {
+  transform: scale(0.92);
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .header .hamburger-wrap {
+    margin-left: 2px;
+    border-color: var(--wise-border-ring);
+  }
+}
+html[data-ui-theme=wise] .header .breadcrumb-item {
+  font-family: var(--wise-display-font);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: var(--wise-ink);
+  margin-left: 2px;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .header .breadcrumb-item {
+    font-size: 21px;
+    margin-left: 0;
+  }
+}
+html[data-ui-theme=wise] .header .writer-box .writer {
+  width: 40px;
+  height: 40px;
+  border-radius: 50% !important;
+  background: var(--el-color-primary) !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+  transition: transform 180ms var(--wise-ios-press), background-color 180ms var(--wise-ios-ease);
+  --el-button-bg-color: var(--el-color-primary);
+  --el-button-hover-bg-color: var(--accent-hover, var(--el-color-primary-dark-2));
+  --el-button-text-color: var(--accent-on-primary, #FFFFFF);
+}
+html[data-ui-theme=wise] .header .writer-box .writer:active {
+  transform: scale(0.92);
+}
+html[data-ui-theme=wise] .header .toolbar .avatar {
+  border-radius: var(--wise-radius-pill);
+  padding: 3px 10px 3px 3px;
+  gap: 6px;
+  background: var(--wise-canvas);
+  border: 1px solid var(--wise-border-ring);
+  transition: border-color 180ms var(--wise-ios-ease), background-color 180ms var(--wise-ios-ease), transform 180ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .header .toolbar .avatar:hover {
+  border-color: var(--wise-border-strong);
+  background: var(--wise-canvas-soft);
+}
+html[data-ui-theme=wise] .header .toolbar .avatar:active {
+  transform: scale(0.95);
+}
+html[data-ui-theme=wise] .header .toolbar .avatar.is-open {
+  border-color: var(--wise-border-ink);
+  background: var(--wise-canvas-soft);
+}
+html[data-ui-theme=wise] .header .toolbar .avatar.is-open .wise-chevron {
+  transform: rotate(180deg);
+}
+html[data-ui-theme=wise] .header .toolbar .avatar .avatar-text {
+  background: var(--accent-pale);
+  color: var(--accent-deep, var(--el-color-primary));
+  border: none;
+  font-weight: 800;
+}
+html[data-ui-theme=wise] .header .toolbar .avatar .setting-icon {
+  margin-right: 0;
+  color: var(--wise-ink);
+  transition: transform 280ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .email-search,
+html[data-ui-theme=wise] .all-email-search {
+  height: 42px;
+}
+html[data-ui-theme=wise] .email-search .search-placeholder,
+html[data-ui-theme=wise] .all-email-search .search-placeholder {
+  height: 42px;
+  border-radius: var(--wise-radius-pill);
+  padding: 0 16px;
+  background: var(--wise-canvas-soft);
+  border: 1px solid transparent;
+  color: var(--wise-body);
+  transition: border-color 180ms var(--wise-ios-ease), background-color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .email-search .search-placeholder:hover,
+html[data-ui-theme=wise] .all-email-search .search-placeholder:hover {
+  background: var(--wise-canvas-muted);
+}
+html[data-ui-theme=wise] .email-search .search-placeholder:active,
+html[data-ui-theme=wise] .all-email-search .search-placeholder:active {
+  transform: scale(0.99);
+}
+html[data-ui-theme=wise] .email-search .search-placeholder-text,
+html[data-ui-theme=wise] .all-email-search .search-placeholder-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+html[data-ui-theme=wise] .email-search .mobile-search-button,
+html[data-ui-theme=wise] .all-email-search .mobile-search-button {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas-soft) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  transition: transform 180ms var(--wise-ios-press), background-color 180ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .email-search .mobile-search-button:active,
+html[data-ui-theme=wise] .all-email-search .mobile-search-button:active {
+  transform: scale(0.92);
+}
+html[data-ui-theme=wise] .email-search .search-panel-shell,
+html[data-ui-theme=wise] .all-email-search .search-panel-shell {
+  background: transparent;
+}
+html[data-ui-theme=wise] .email-search .search-panel,
+html[data-ui-theme=wise] .all-email-search .search-panel {
+  border-radius: var(--wise-radius-xl) !important;
+  background: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme=wise] .email-search .search-panel-fade-enter-active,
+html[data-ui-theme=wise] .all-email-search .search-panel-fade-enter-active {
+  transition: opacity 220ms var(--wise-ios-ease), transform 300ms var(--wise-ios-spring) !important;
+}
+html[data-ui-theme=wise] .email-search .search-panel-fade-leave-active,
+html[data-ui-theme=wise] .all-email-search .search-panel-fade-leave-active {
+  transition: opacity 160ms var(--wise-ios-ease), transform 180ms var(--wise-ios-ease) !important;
+}
+html[data-ui-theme=wise] .email-search .search-panel-fade-enter-from,
+html[data-ui-theme=wise] .email-search .search-panel-fade-leave-to,
+html[data-ui-theme=wise] .all-email-search .search-panel-fade-enter-from,
+html[data-ui-theme=wise] .all-email-search .search-panel-fade-leave-to {
+  opacity: 0 !important;
+  transform: translate3d(0, -10px, 0) scale(0.96) !important;
+}
+html[data-ui-theme=wise] .email-search .search-input,
+html[data-ui-theme=wise] .all-email-search .search-input {
+  margin: 6px 10px 0;
+  padding: 4px 6px 8px;
+  border-bottom: 1px solid var(--wise-border);
+}
+html[data-ui-theme=wise] .email-search .search-content-title,
+html[data-ui-theme=wise] .email-search .search-date-label,
+html[data-ui-theme=wise] .all-email-search .search-content-title,
+html[data-ui-theme=wise] .all-email-search .search-date-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wise-mute);
+}
+html[data-ui-theme=wise] .email-search .search-actions,
+html[data-ui-theme=wise] .all-email-search .search-actions {
+  gap: 10px;
+  padding: 20px 16px 16px;
+}
+@media (min-width: 768px) {
+  html[data-ui-theme=wise] .header .email-search,
+  html[data-ui-theme=wise] .header .all-email-search {
+    position: absolute !important;
+    left: 176px !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: min(440px, 100% - 310px) !important;
+    transition: left 360ms var(--wise-ios-ease), width 360ms var(--wise-ios-ease) !important;
+  }
+  html[data-ui-theme=wise] .header .email-search .search-panel-shell,
+  html[data-ui-theme=wise] .header .all-email-search .search-panel-shell {
+    top: 0 !important;
+  }
+  html[data-ui-theme=wise] .header .email-search.account-show,
+  html[data-ui-theme=wise] .header .all-email-search.account-show {
+    left: 274px !important;
+    width: min(440px, 100% - 408px) !important;
+  }
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .header .email-search .search-panel-shell,
+  html[data-ui-theme=wise] .header .all-email-search .search-panel-shell {
+    position: fixed !important;
+    top: calc(70px + var(--safe-top)) !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    translate: none !important;
+    z-index: 1200 !important;
+  }
+}
+html[data-ui-theme=wise] .detail-dropdown.el-popper {
+  border-radius: var(--wise-radius-xl) !important;
+  overflow: hidden;
+  padding: 0 !important;
+}
+html[data-ui-theme=wise] .user-details {
+  background: var(--wise-canvas);
+  padding: 12px 12px 10px;
+}
+html[data-ui-theme=wise] .user-details .details-avatar {
+  margin-top: 8px;
+  width: 56px;
+  height: 56px;
+  background: var(--accent-pale);
+  color: var(--accent-deep, var(--el-color-primary));
+  border: 1.5px solid var(--wise-border-ring);
+  font-weight: 800;
+  font-size: 21px;
+}
+html[data-ui-theme=wise] .user-details .user-name {
+  font-family: var(--wise-display-font);
+  font-weight: 900;
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .user-details .detail-email {
+  margin-top: 4px;
+  padding: 4px 12px;
+  border-radius: var(--wise-radius-pill);
+  background: var(--wise-canvas-soft);
+  color: var(--wise-body);
+  transition: background-color 160ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .user-details .detail-email:hover {
+  background: var(--wise-canvas-muted);
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .user-details .action-tile {
+  background: var(--wise-canvas-soft) !important;
+  border: none !important;
+  border-radius: var(--wise-radius-lg) !important;
+}
+html[data-ui-theme=wise] .user-details .logout {
+  padding: 0 4px 4px;
+}
+html[data-ui-theme=wise] .user-details .logout .el-button {
+  border-radius: var(--wise-radius-pill) !important;
+  height: 42px;
+  background: var(--el-color-primary) !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+  font-weight: 700;
+}
+html[data-ui-theme=wise] .user-details .logout .el-button:hover {
+  background: var(--accent-hover, var(--el-color-primary-dark-2)) !important;
+}
+html[data-ui-theme=wise] .aside-show {
+  border-right: 1px solid var(--wise-border);
+}
+@media (max-width: 1024px) {
+  html[data-ui-theme=wise] .aside-show {
+    background: var(--wise-canvas) !important;
+    border-right: 1px solid var(--wise-border-ring) !important;
+    border-radius: 0 var(--wise-radius-2xl) var(--wise-radius-2xl) 0;
+    overflow: hidden;
+  }
+}
+html[data-ui-theme=wise] .aside .scroll,
+html[data-ui-theme=wise] .aside .el-scrollbar__wrap--hidden-default {
+  background: var(--wise-canvas) !important;
+}
+html[data-ui-theme=wise] .aside .title {
+  font-family: var(--wise-display-font);
+  color: var(--wise-ink) !important;
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.035em;
+  margin: 14px 14px 16px;
+  padding: 0 6px;
+}
+html[data-ui-theme=wise] .aside .title .logo {
+  width: 36px;
+  height: 36px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--wise-canvas-soft);
+  border: 1px solid var(--wise-border);
+}
+html[data-ui-theme=wise] .aside .compose-bar {
+  display: flex !important;
+  height: 46px;
+  margin: 2px 16px 18px;
+  width: calc(100% - 32px);
+  border-radius: var(--wise-radius-pill) !important;
+  background: var(--el-color-primary) !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: background-color 200ms var(--wise-ios-ease), transform 180ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .aside .compose-bar:hover {
+  background: var(--accent-hover, var(--el-color-primary-dark-2)) !important;
+}
+html[data-ui-theme=wise] .aside .compose-bar:active {
+  transform: scale(0.96);
+}
+html[data-ui-theme=wise] .aside .manage-title {
+  color: var(--wise-mute) !important;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-top: 22px;
+  margin-bottom: 8px;
+  padding-left: 26px;
+}
+html[data-ui-theme=wise] .aside .el-menu {
+  width: 256px;
+}
+html[data-ui-theme=wise] .aside .el-menu-item {
+  --el-menu-item-height: 44px;
+  height: 44px;
+  line-height: 44px;
+  margin: 3px 14px !important;
+  padding: 0 16px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  color: var(--wise-body) !important;
+  font-weight: 600;
+  transition: background-color 180ms var(--wise-ios-ease), color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .aside .el-menu-item:hover {
+  background: var(--wise-canvas-soft) !important;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .aside .el-menu-item:active {
+  transform: scale(0.97);
+}
+html[data-ui-theme=wise] .aside .choose-item {
+  background: var(--wise-canvas-soft) !important;
+  color: var(--wise-ink) !important;
+  font-weight: 800 !important;
+}
+html[data-ui-theme=wise] .aside .choose-item::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 18px;
+  border-radius: var(--wise-radius-pill);
+  background: var(--el-color-primary);
+}
+html[data-ui-theme=wise] .aside .unread-badge {
+  background: var(--el-color-primary) !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+  font-weight: 700;
+  font-size: 11.5px;
+  min-width: 22px;
+  height: 22px;
+  line-height: 22px;
+  padding: 0 7px;
+}
+html[data-ui-theme=wise] .account-box {
+  background: var(--wise-canvas) !important;
+  border-right: 1px solid var(--wise-border) !important;
+}
+html[data-ui-theme=wise] .account-box .head-opt {
+  height: 48px;
+  padding: 0 14px;
+  gap: 8px;
+  background: var(--wise-canvas);
+  box-shadow: none !important;
+}
+html[data-ui-theme=wise] .account-box .head-opt .icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--wise-canvas);
+  border: 1px solid var(--wise-border-ring);
+  color: var(--wise-ink);
+  transition: background-color 180ms var(--wise-ios-ease), border-color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .account-box .head-opt .icon:hover {
+  background: var(--wise-canvas-soft);
+  border-color: var(--wise-border-strong);
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .account-box .head-opt .icon:active {
+  transform: scale(0.92);
+}
+html[data-ui-theme=wise] .account-box .item {
+  background: var(--wise-canvas-soft) !important;
+  border-radius: var(--wise-radius-xl) !important;
+  border: 1.5px solid transparent !important;
+  padding: 14px 16px !important;
+  margin: 0 12px 10px !important;
+  transition: background-color 180ms var(--wise-ios-ease), border-color 180ms var(--wise-ios-ease), transform 180ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .account-box .item:hover {
+  background: var(--wise-canvas-muted) !important;
+}
+html[data-ui-theme=wise] .account-box .item:active {
+  transform: scale(0.98);
+}
+html[data-ui-theme=wise] .account-box .item .account {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  color: var(--wise-ink);
+  margin-bottom: 12px;
+}
+html[data-ui-theme=wise] .account-box .item .account .unread-badge {
+  background: var(--el-color-primary) !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+  font-size: 11px;
+  font-weight: 700;
+}
+html[data-ui-theme=wise] .account-box .item .opt {
+  align-items: center;
+  /* Exact 34x34 perfect circles (no oval distortion!) */
+}
+html[data-ui-theme=wise] .account-box .item .opt .settings {
+  gap: 8px;
+}
+html[data-ui-theme=wise] .account-box .item .opt .opt-icon-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  aspect-ratio: 1/1;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  transition: background-color 180ms var(--wise-ios-ease), border-color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .account-box .item .opt .opt-icon-wrap:hover {
+  background: var(--wise-canvas-hover) !important;
+  border-color: var(--wise-border-strong) !important;
+  transform: none !important;
+}
+html[data-ui-theme=wise] .account-box .item .opt .opt-icon-wrap:active {
+  transform: scale(0.91) !important;
+}
+html[data-ui-theme=wise] .account-box .item .opt .send-email .opt-icon-wrap {
+  background: transparent !important;
+  border: none !important;
+}
+html[data-ui-theme=wise] .account-box .item .opt .send-email .opt-icon-wrap:hover {
+  background: transparent !important;
+}
+html[data-ui-theme=wise] .account-box .item .opt .wise-receive-chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  aspect-ratio: 1/1;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas);
+  border: 1px solid var(--wise-border-ring);
+  color: var(--wise-ink);
+  transition: background-color 180ms var(--wise-ios-ease), border-color 180ms var(--wise-ios-ease), color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .account-box .item .opt .wise-receive-chip:hover {
+  background: var(--wise-canvas-hover);
+}
+html[data-ui-theme=wise] .account-box .item .opt .wise-receive-chip.is-all {
+  background: var(--accent-pale);
+  border-color: transparent;
+  color: var(--accent-deep, var(--el-color-primary));
+}
+html[data-ui-theme=wise] .account-box .item:first-child {
+  margin-top: 6px !important;
+}
+html[data-ui-theme=wise] .account-box .item-choose {
+  background: var(--wise-canvas) !important;
+  border: 2px solid var(--el-color-primary) !important;
+}
+html[data-ui-theme=wise] .account-box .item-choose .account {
+  font-weight: 900;
+  color: var(--wise-ink) !important;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] {
+    /* Hide redundant top subnav pill bar in Wise mode — all folders & admin routes live in top-left hamburger drawer */
+    /* NO Liquid Glass, NO backdrop blur, NO specular sheen — solid flat Wise pill dock */
+  }
+  html[data-ui-theme=wise] .mobile-subnav {
+    display: none !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar-scrim {
+    display: none !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar {
+    width: min(308px, 100vw - 40px - var(--safe-left) - var(--safe-right)) !important;
+    height: 62px !important;
+    padding: 5px !important;
+    border-radius: var(--wise-radius-pill) !important;
+    background: var(--wise-canvas-soft) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--wise-border-ring) !important;
+    box-shadow: none !important;
+    transition: transform 240ms var(--wise-ios-ease);
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar::before, html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar::after {
+    display: none !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar .liquid-active-pill {
+    top: 5px !important;
+    bottom: 5px !important;
+    border-radius: var(--wise-radius-pill) !important;
+    background: var(--wise-canvas) !important;
+    border: 1px solid var(--wise-border-ring) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+    transition: transform 380ms var(--wise-ios-ease), width 340ms var(--wise-ios-ease), opacity 180ms ease !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar .tab-item {
+    color: var(--wise-mute) !important;
+    gap: 3px;
+    transition: color 200ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar .tab-item:active {
+    transform: scale(0.92);
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar .tab-item.active {
+    color: var(--wise-ink) !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar .tab-item.active .wise-icon {
+    color: var(--el-color-primary) !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar .tab-item.active .tab-label {
+    font-weight: 800;
+    color: var(--wise-ink) !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar .tab-label {
+    font-size: 11px;
+    font-weight: 600;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar .tab-badge {
+    background: var(--el-color-primary) !important;
+    color: var(--accent-on-primary, #FFFFFF) !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer.is-dark .mobile-tabbar {
+    background: var(--wise-canvas-soft) !important;
+    border: 1px solid var(--wise-border-ring) !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer.is-dark .mobile-tabbar .liquid-active-pill {
+    background: var(--wise-canvas-hover) !important;
+    border: 1px solid var(--wise-border-ring) !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer.is-dark .mobile-tabbar .tab-item {
+    color: var(--wise-mute) !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer.is-dark .mobile-tabbar .tab-item.active {
+    color: var(--wise-ink) !important;
+  }
+}
+html[data-ui-theme=wise] .wise-mobile-page-title,
+html[data-ui-theme=wise] .wise-mobile-only {
+  display: none;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] {
+    --wise-mobile-gutter: 18px;
+    /* Hide desktop scrollbar gutters on portrait mobile so right rail matches left rail to the pixel */
+  }
+  html[data-ui-theme=wise] .layout-header {
+    height: calc(68px + var(--safe-top)) !important;
+    padding-top: calc(18px + var(--safe-top)) !important;
+    padding-bottom: 10px !important;
+    box-sizing: border-box !important;
+  }
+  html[data-ui-theme=wise] .header {
+    padding: 0 var(--wise-mobile-gutter) !important;
+    gap: 10px !important;
+    align-items: center !important;
+  }
+  html[data-ui-theme=wise] .header .header-btn {
+    padding-left: 0 !important;
+    margin: 0 !important;
+  }
+  html[data-ui-theme=wise] .header .hamburger-wrap {
+    margin-left: 0 !important;
+  }
+  html[data-ui-theme=wise] .header .toolbar {
+    padding-left: 0 !important;
+    margin: 0 !important;
+  }
+  html[data-ui-theme=wise] .header .breadcrumb-item {
+    display: none !important;
+  }
+  html[data-ui-theme=wise] .header .writer-box.wise-hide-compose {
+    display: none !important;
+  }
+  html[data-ui-theme=wise] .header .email-search .search-panel-shell,
+  html[data-ui-theme=wise] .header .all-email-search .search-panel-shell {
+    top: calc(74px + var(--safe-top)) !important;
+    left: var(--wise-mobile-gutter) !important;
+    right: var(--wise-mobile-gutter) !important;
+  }
+  html[data-ui-theme=wise] .wise-mobile-page-title {
+    display: block !important;
+    flex-shrink: 0;
+    padding: 10px var(--wise-mobile-gutter) 12px !important;
+    background: var(--wise-canvas);
+    box-sizing: border-box;
+  }
+  html[data-ui-theme=wise] .wise-mobile-page-title h1 {
+    margin: 0;
+    font-family: var(--wise-display-font);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    color: var(--wise-ink);
+  }
+  html[data-ui-theme=wise] .wise-mobile-only {
+    display: block;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer {
+    padding-bottom: calc(18px + var(--safe-bottom)) !important;
+  }
+  html[data-ui-theme=wise] .mobile-tabbar-layer .mobile-tabbar {
+    margin: 0 auto !important;
+    width: min(312px, 100vw - 36px - var(--safe-left) - var(--safe-right)) !important;
+  }
+  html[data-ui-theme=wise] .email-container .scroll,
+  html[data-ui-theme=wise] .email-container .virtual,
+  html[data-ui-theme=wise] .el-scrollbar__wrap,
+  html[data-ui-theme=wise] .settings-container,
+  html[data-ui-theme=wise] .settings-page {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  html[data-ui-theme=wise] .email-container .scroll::-webkit-scrollbar,
+  html[data-ui-theme=wise] .email-container .virtual::-webkit-scrollbar,
+  html[data-ui-theme=wise] .el-scrollbar__wrap::-webkit-scrollbar,
+  html[data-ui-theme=wise] .settings-container::-webkit-scrollbar,
+  html[data-ui-theme=wise] .settings-page::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  html[data-ui-theme=wise] .el-scrollbar__bar.is-vertical {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Dovailo — Wise Unified Views (100% Cohesive Across Every Single Page)
+   - Pure accent-harmonized canvas & soft-stone secondary surfaces
+   - Zero shadows, zero glows, zero glassmorphism
+   - Unified container widths:
+     * Reading / Settings / System Settings: --wise-page-max (860px)
+     * Users / Roles / Invite Keys / Analytics: --wise-wide-max (1140px)
+   - iOS spring micro-interactions everywhere
+   ========================================================================== */
+html[data-ui-theme=wise] {
+  /* ==================== Open Editorial Mail Feed (Inbox / Sent / Drafts / Star / Trash / All) ==================== */
+  /* ==================== Email Detail Reading Sheet ==================== */
+  /* ==================== Compose Modal (scoped so .email-row.send is never affected!) ==================== */
+  /* ==================== Personal Settings & System Settings — IDENTICAL Width & Wise App Grammar ==================== */
+  /* ==================== System Settings: Pure Open Canvas + Neutral Action Circles ==================== */
+  /* ==================== Analytics (Unified Wide Max-Width & Flat Soft-Stone Cards) ==================== */
+  /* ==================== Management Views — Users, Roles, Invite Keys (100% Unified Width & Design!) ==================== */
+  /* ==================== Role Permission Tree inside Dialog ==================== */
+  /* ==================== Native Wise Portrait Mobile Views (Users, Roles, Inbox, Settings) ==================== */
+  /* ==================== Wise Trash Retention Notice (Open Canvas, Zero Box/Stroke) ==================== */
+  /* ==================== Strict 18px Four-Side Portrait Alignment Lock ==================== */
+}
+html[data-ui-theme=wise] .email-container {
+  background: var(--wise-canvas);
+  /* Open borderless Wise Activity rows on BOTH desktop (82px) & mobile (90px) */
+}
+html[data-ui-theme=wise] .email-container .header-actions {
+  min-height: 52px;
+  padding: 6px 20px 10px;
+  background: var(--wise-canvas);
+  box-shadow: none !important;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .email-container .header-actions {
+    padding: 4px 14px 8px;
+    min-height: 44px;
+  }
+}
+html[data-ui-theme=wise] .email-container .header-actions .icon {
+  border-radius: 50%;
+  padding: 7px;
+  margin: -7px;
+  box-sizing: content-box;
+  color: var(--wise-ink);
+  transition: background-color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .email-container .header-actions .icon:hover {
+  background: var(--wise-canvas-soft);
+}
+html[data-ui-theme=wise] .email-container .header-actions .icon:active {
+  transform: scale(0.92);
+}
+html[data-ui-theme=wise] .email-container .header-actions .email-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--wise-ink);
+  background: var(--wise-canvas-soft);
+  padding: 5px 12px;
+  border-radius: var(--wise-radius-pill);
+}
+html[data-ui-theme=wise] .email-container .header-actions .selection-pill {
+  background: var(--el-color-primary);
+  color: var(--accent-on-primary, #FFFFFF);
+  font-weight: 700;
+}
+html[data-ui-theme=wise] .email-container .email-row {
+  background-color: transparent !important;
+  height: 82px !important;
+  margin: 0 12px;
+  padding: 10px 12px !important;
+  border-radius: var(--wise-radius-lg);
+  box-shadow: none !important;
+  border: none !important;
+  transition: background-color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+  /* Replace boxy desktop checkbox column with Wise circular sender avatar */
+  /* Clean Wise 2-line editorial stack on BOTH desktop and mobile */
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .email-container .email-row {
+    height: 90px !important;
+    margin: 0 8px;
+    padding: 10px 8px !important;
+  }
+}
+html[data-ui-theme=wise] .email-container .email-row.all-email {
+  height: 104px !important;
+}
+@media (max-width: 1366px) {
+  html[data-ui-theme=wise] .email-container .email-row.all-email {
+    height: 140px !important;
+  }
+}
+html[data-ui-theme=wise] .email-container .email-row:hover {
+  background: var(--wise-canvas-soft) !important;
+}
+html[data-ui-theme=wise] .email-container .email-row:active {
+  transform: scale(0.992);
+}
+html[data-ui-theme=wise] .email-container .email-row .checkbox,
+html[data-ui-theme=wise] .email-container .email-row .all-email-checkbox {
+  display: none !important;
+}
+html[data-ui-theme=wise] .email-container .email-row .mobile-row-avatar {
+  display: inline-flex !important;
+  margin: 0 14px 0 2px !important;
+}
+html[data-ui-theme=wise] .email-container .email-row .pc-star {
+  order: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  flex-shrink: 0;
+  color: var(--wise-mute);
+  transition: background-color 160ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .email-container .email-row .pc-star:hover {
+  background: var(--wise-canvas-muted);
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .email-container .email-row .pc-star:active {
+  transform: scale(0.88);
+}
+html[data-ui-theme=wise] .email-container .email-row .title {
+  grid-template-columns: 1fr !important;
+  gap: 4px !important;
+  padding-right: 8px;
+  min-width: 0;
+}
+html[data-ui-theme=wise] .email-container .email-row .email-sender {
+  color: var(--wise-ink);
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+html[data-ui-theme=wise] .email-container .email-row .email-sender .name {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+html[data-ui-theme=wise] .email-container .email-row .email-text {
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) !important;
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 1366px) {
+  html[data-ui-theme=wise] .email-container .email-row .email-text {
+    grid-template-columns: 1fr !important;
+    gap: 2px;
+  }
+}
+html[data-ui-theme=wise] .email-container .email-row .email-subject {
+  padding-left: 0 !important;
+}
+html[data-ui-theme=wise] .email-container .email-row .subject-text {
+  color: var(--wise-ink);
+  font-size: 14px;
+}
+html[data-ui-theme=wise] .email-container .email-row .email-content {
+  padding-left: 0 !important;
+  font-size: 13.5px;
+  color: var(--wise-mute);
+}
+html[data-ui-theme=wise] .email-container .email-row .unread {
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  margin-bottom: 1px;
+  background: var(--el-color-primary);
+}
+html[data-ui-theme=wise] .email-container .email-row .code-tag {
+  border-radius: var(--wise-radius-pill) !important;
+  padding: 0 10px !important;
+  height: 24px !important;
+  line-height: 22px !important;
+  background: var(--accent-pale) !important;
+  color: var(--accent-deep, var(--el-color-primary)) !important;
+  border: none !important;
+  font-family: var(--wise-display-font);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+html[data-ui-theme=wise] .email-container .email-row .email-right {
+  order: 3;
+  padding-left: 10px;
+}
+html[data-ui-theme=wise] .email-container .email-row .email-time,
+html[data-ui-theme=wise] .email-container .email-row .phone-time {
+  color: var(--wise-mute);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+html[data-ui-theme=wise] .email-container .email-row .trash-remain-tag {
+  background: var(--wise-canvas-soft);
+  border: none;
+  font-weight: 600;
+}
+html[data-ui-theme=wise] .box {
+  background: var(--wise-canvas);
+}
+html[data-ui-theme=wise] .box .header-actions {
+  min-height: 58px;
+  padding: 8px 20px;
+  box-shadow: none !important;
+  background: var(--wise-canvas);
+}
+html[data-ui-theme=wise] .box .header-actions .back-btn {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas);
+  border: 1px solid var(--wise-border-ring);
+}
+html[data-ui-theme=wise] .box .header-actions .action-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50% !important;
+  color: var(--wise-ink);
+  transition: background-color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .box .header-actions .action-btn:hover {
+  background: var(--wise-canvas-soft);
+}
+html[data-ui-theme=wise] .box .header-actions .action-btn:active {
+  transform: scale(0.9);
+}
+html[data-ui-theme=wise] .box .container {
+  max-width: var(--wise-page-max);
+  margin: 0 auto;
+  padding: 18px 28px calc(36px + var(--safe-bottom));
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .box .container {
+    padding: 12px 16px calc(36px + var(--safe-bottom));
+  }
+}
+html[data-ui-theme=wise] .box .container .email-title {
+  font-family: var(--wise-display-font);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  color: var(--wise-ink);
+  margin-bottom: 18px;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .box .container .email-title {
+    font-size: 23px;
+  }
+}
+html[data-ui-theme=wise] .box .container .email-info {
+  background: var(--wise-canvas-soft);
+  border: none;
+  border-radius: var(--wise-radius-xl);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+html[data-ui-theme=wise] .box .container .foreign-lang-banner {
+  border-radius: var(--wise-radius-lg);
+  background: var(--accent-pale);
+  border: none;
+}
+html[data-ui-theme=wise] .box .container .ai-result-card {
+  border-radius: var(--wise-radius-xl);
+  background: var(--wise-canvas-soft);
+  border: none;
+  padding: 16px 18px;
+}
+html[data-ui-theme=wise] .box .container .content .att {
+  border-radius: var(--wise-radius-xl);
+  border: none;
+  background: var(--wise-canvas-soft);
+  padding: 16px;
+}
+html[data-ui-theme=wise] .box .container .content .att .att-item {
+  border-radius: var(--wise-radius-md);
+  background: var(--wise-canvas);
+  border: none;
+  padding: 8px 12px;
+}
+html[data-ui-theme=wise] .send:not(.email-row) {
+  background: rgba(14, 15, 12, 0.42);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box {
+  border-radius: var(--wise-radius-2xl) !important;
+  background: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  padding: 20px 24px 18px;
+  animation: wiseIosSheetIn 320ms var(--wise-ios-ease) both;
+  /* Unified borderless hairline fields for Recipient, CC, BCC, and Subject (zero mismatched boxes!) */
+  /* Seamless TinyMCE chrome matching Wise canvas */
+}
+@media (max-width: 1024px) {
+  html[data-ui-theme=wise] .send:not(.email-row) .write-box {
+    border-radius: 0 !important;
+    border: 0 !important;
+    padding: calc(14px + var(--safe-top)) 18px calc(16px + var(--safe-bottom)) !important;
+  }
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .title {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--wise-border);
+  margin-bottom: 4px;
+  align-items: center;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .title .title-left {
+  gap: 8px;
+  align-items: center;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .title .title-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-pale);
+  color: var(--accent-deep, var(--el-color-primary));
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .title .sender-name {
+  font-weight: 800;
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .title .send-email {
+  color: var(--wise-mute);
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .title .wise-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--wise-canvas-soft);
+  border: 1px solid var(--wise-border-ring);
+  color: var(--wise-ink);
+  transition: background-color 160ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .title .wise-close-btn:hover {
+  background: var(--wise-canvas-muted);
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .title .wise-close-btn:active {
+  transform: scale(0.92);
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .el-input-tag,
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .el-input__wrapper {
+  border: none !important;
+  border-bottom: 1px solid var(--wise-border) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding-left: 2px !important;
+  padding-right: 2px !important;
+  box-shadow: none !important;
+  transition: border-color 180ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .el-input-tag.is-focus, html[data-ui-theme=wise] .send:not(.email-row) .write-box .el-input-tag.is-focused,
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .el-input__wrapper.is-focus,
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .el-input__wrapper.is-focused {
+  border-bottom-color: var(--el-color-primary) !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .address-toggle {
+  padding: 4px 10px;
+  border-radius: var(--wise-radius-pill);
+  background: var(--wise-canvas-soft);
+  color: var(--wise-body);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background-color 160ms var(--wise-ios-ease), color 160ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .address-toggle:hover {
+  background: var(--wise-canvas-muted);
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox-tinymce {
+  background: var(--wise-canvas) !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox .tox-editor-header,
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox .tox-toolbar-overlord,
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox .tox-toolbar__primary {
+  background: var(--wise-canvas) !important;
+  box-shadow: none !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox .tox-toolbar__primary {
+  border-bottom: 1px solid var(--wise-border) !important;
+  padding: 4px 0 !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox .tox-tbtn {
+  border-radius: 8px !important;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox .tox-tbtn:hover {
+  background: var(--wise-canvas-soft) !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox .tox-tbtn--select {
+  border-radius: var(--wise-radius-pill) !important;
+  background: var(--wise-canvas-soft) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  padding: 0 8px !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox .tox-edit-area,
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .tox .tox-edit-area__iframe {
+  background: var(--wise-canvas) !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .button-item {
+  padding-top: 12px !important;
+  border-top: 1px solid var(--wise-border);
+  gap: 6px;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .att-item {
+  border-radius: var(--wise-radius-pill) !important;
+  padding: 4px 12px !important;
+  background: var(--wise-canvas-soft) !important;
+  border: none;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .att-add,
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .att-clear {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas-soft) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  transition: background-color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .att-add:hover,
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .att-clear:hover {
+  background: var(--wise-canvas-muted) !important;
+}
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .att-add:active,
+html[data-ui-theme=wise] .send:not(.email-row) .write-box .att-clear:active {
+  transform: scale(0.92);
+}
+html[data-ui-theme=wise] .settings-page,
+html[data-ui-theme=wise] .settings-container {
+  background: var(--wise-canvas) !important;
+  /* Open pure-canvas editorial sections (Wise Images #4 & #5) */
+  /* Pure bold typography section headings — NO icon boxes around titles (Wise Images #4 & #5) */
+  /* Hide redundant "个人资料" heading on first card so page opens directly into centered Wise Profile Hero (Image #4) */
+  /* Centered Wise App Profile Hero (Exact match to Image #4) */
+  /* Circular 44px bordered row icons (Wise Images #4 & #5) */
+  /* Dashed empty state card (Wise Image #3) */
+  /* System Settings circular icon action buttons & clean rows */
+}
+html[data-ui-theme=wise] .settings-page .box,
+html[data-ui-theme=wise] .settings-page .card-grid,
+html[data-ui-theme=wise] .settings-container .box,
+html[data-ui-theme=wise] .settings-container .card-grid {
+  max-width: var(--wise-page-max) !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  padding: 12px 28px 60px !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .settings-page .box,
+  html[data-ui-theme=wise] .settings-page .card-grid,
+  html[data-ui-theme=wise] .settings-container .box,
+  html[data-ui-theme=wise] .settings-container .card-grid {
+    padding: 8px 16px calc(108px + var(--safe-bottom)) !important;
+  }
+}
+html[data-ui-theme=wise] .settings-page .setting-card,
+html[data-ui-theme=wise] .settings-page .settings-card,
+html[data-ui-theme=wise] .settings-container .setting-card,
+html[data-ui-theme=wise] .settings-container .settings-card {
+  max-width: 100% !important;
+  width: 100% !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--wise-border) !important;
+  box-shadow: none !important;
+  padding: 20px 0 22px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+html[data-ui-theme=wise] .settings-page .setting-card:first-child,
+html[data-ui-theme=wise] .settings-page .settings-card:first-child,
+html[data-ui-theme=wise] .settings-container .setting-card:first-child,
+html[data-ui-theme=wise] .settings-container .settings-card:first-child {
+  padding-top: 8px !important;
+}
+html[data-ui-theme=wise] .settings-page .setting-card:last-child,
+html[data-ui-theme=wise] .settings-page .settings-card:last-child,
+html[data-ui-theme=wise] .settings-container .setting-card:last-child,
+html[data-ui-theme=wise] .settings-container .settings-card:last-child {
+  border-bottom: none !important;
+}
+html[data-ui-theme=wise] .settings-page .card-header,
+html[data-ui-theme=wise] .settings-page .card-title,
+html[data-ui-theme=wise] .settings-container .card-header,
+html[data-ui-theme=wise] .settings-container .card-title {
+  padding: 0 0 14px !important;
+  border-bottom: none !important;
+  background: transparent !important;
+}
+html[data-ui-theme=wise] .settings-page .card-header .card-icon,
+html[data-ui-theme=wise] .settings-page .card-title .card-icon,
+html[data-ui-theme=wise] .settings-container .card-header .card-icon,
+html[data-ui-theme=wise] .settings-container .card-title .card-icon {
+  display: none !important;
+}
+html[data-ui-theme=wise] .settings-page .card-header .title,
+html[data-ui-theme=wise] .settings-page .card-header > span, html[data-ui-theme=wise] .settings-page .card-header,
+html[data-ui-theme=wise] .settings-page .card-title .title,
+html[data-ui-theme=wise] .settings-page .card-title > span,
+html[data-ui-theme=wise] .settings-page .card-title,
+html[data-ui-theme=wise] .settings-container .card-header .title,
+html[data-ui-theme=wise] .settings-container .card-header > span,
+html[data-ui-theme=wise] .settings-container .card-header,
+html[data-ui-theme=wise] .settings-container .card-title .title,
+html[data-ui-theme=wise] .settings-container .card-title > span,
+html[data-ui-theme=wise] .settings-container .card-title {
+  font-family: var(--wise-display-font);
+  font-size: 21px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.03em;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .settings-page .card-body,
+html[data-ui-theme=wise] .settings-page .card-content,
+html[data-ui-theme=wise] .settings-container .card-body,
+html[data-ui-theme=wise] .settings-container .card-content {
+  padding: 2px 0 0 !important;
+  gap: 0;
+}
+html[data-ui-theme=wise] .settings-page .setting-row,
+html[data-ui-theme=wise] .settings-page .setting-item,
+html[data-ui-theme=wise] .settings-container .setting-row,
+html[data-ui-theme=wise] .settings-container .setting-item {
+  border-bottom: none !important;
+  padding: 13px 0 !important;
+  min-height: 52px;
+  gap: 16px;
+  box-sizing: border-box;
+}
+html[data-ui-theme=wise] .settings-page .setting-row .row-label,
+html[data-ui-theme=wise] .settings-page .setting-row > div:first-child > span:first-child,
+html[data-ui-theme=wise] .settings-page .setting-item .row-label,
+html[data-ui-theme=wise] .settings-page .setting-item > div:first-child > span:first-child,
+html[data-ui-theme=wise] .settings-container .setting-row .row-label,
+html[data-ui-theme=wise] .settings-container .setting-row > div:first-child > span:first-child,
+html[data-ui-theme=wise] .settings-container .setting-item .row-label,
+html[data-ui-theme=wise] .settings-container .setting-item > div:first-child > span:first-child {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--wise-ink);
+  letter-spacing: -0.01em;
+}
+html[data-ui-theme=wise] .settings-page .setting-row .row-desc,
+html[data-ui-theme=wise] .settings-page .setting-item .row-desc,
+html[data-ui-theme=wise] .settings-container .setting-row .row-desc,
+html[data-ui-theme=wise] .settings-container .setting-item .row-desc {
+  font-size: 13px;
+  color: var(--wise-mute);
+  margin-top: 2px;
+}
+html[data-ui-theme=wise] .settings-page .security-section,
+html[data-ui-theme=wise] .settings-container .security-section {
+  border-bottom: none !important;
+  padding: 14px 0 !important;
+}
+html[data-ui-theme=wise] .settings-page .setting-card:first-child,
+html[data-ui-theme=wise] .settings-container .setting-card:first-child {
+  padding-top: 4px !important;
+  padding-bottom: 24px !important;
+}
+html[data-ui-theme=wise] .settings-page .setting-card:first-child > .card-header,
+html[data-ui-theme=wise] .settings-container .setting-card:first-child > .card-header {
+  display: none !important;
+}
+html[data-ui-theme=wise] .settings-page .profile-hero,
+html[data-ui-theme=wise] .settings-container .profile-hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 12px 0 4px !important;
+  gap: 14px !important;
+}
+html[data-ui-theme=wise] .settings-page .profile-identity,
+html[data-ui-theme=wise] .settings-container .profile-identity {
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+html[data-ui-theme=wise] .settings-page .setting-avatar,
+html[data-ui-theme=wise] .settings-container .setting-avatar {
+  position: relative !important;
+  width: 84px !important;
+  height: 84px !important;
+  background: var(--accent-pale) !important;
+  color: var(--accent-deep, var(--el-color-primary)) !important;
+  border: 1.5px solid var(--wise-border-ring) !important;
+  font-weight: 900 !important;
+  font-size: 30px !important;
+  overflow: visible !important;
+  transition: transform 200ms var(--wise-ios-press);
+  /* Small bottom-right circular accent camera badge (Image #4) */
+}
+html[data-ui-theme=wise] .settings-page .setting-avatar:active,
+html[data-ui-theme=wise] .settings-container .setting-avatar:active {
+  transform: scale(0.95);
+}
+html[data-ui-theme=wise] .settings-page .setting-avatar > img,
+html[data-ui-theme=wise] .settings-container .setting-avatar > img {
+  border-radius: 50% !important;
+  overflow: hidden;
+}
+html[data-ui-theme=wise] .settings-page .setting-avatar .avatar-hover-mask,
+html[data-ui-theme=wise] .settings-container .setting-avatar .avatar-hover-mask {
+  border-radius: 50% !important;
+}
+html[data-ui-theme=wise] .settings-page .setting-avatar .wise-avatar-cam-badge,
+html[data-ui-theme=wise] .settings-container .setting-avatar .wise-avatar-cam-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--el-color-primary);
+  color: var(--accent-on-primary, #FFFFFF);
+  border: 2.5px solid var(--wise-canvas);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+html[data-ui-theme=wise] .settings-page .identity-text,
+html[data-ui-theme=wise] .settings-container .identity-text {
+  align-items: center !important;
+  text-align: center !important;
+  gap: 6px !important;
+}
+html[data-ui-theme=wise] .settings-page .identity-name-row,
+html[data-ui-theme=wise] .settings-container .identity-name-row {
+  justify-content: center !important;
+  gap: 8px !important;
+}
+html[data-ui-theme=wise] .settings-page .identity-name,
+html[data-ui-theme=wise] .settings-container .identity-name {
+  font-family: var(--wise-display-font);
+  font-size: 24px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.03em;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .settings-page .identity-email,
+html[data-ui-theme=wise] .settings-container .identity-email {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--wise-radius-pill);
+  background: var(--wise-canvas-soft);
+  color: var(--wise-body) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+}
+html[data-ui-theme=wise] .settings-page .inline-edit-btn,
+html[data-ui-theme=wise] .settings-container .inline-edit-btn {
+  border-radius: var(--wise-radius-pill) !important;
+  padding: 4px 12px !important;
+  background: var(--accent-pale) !important;
+  color: var(--accent-deep, var(--el-color-primary)) !important;
+  font-weight: 700 !important;
+  transition: background-color 160ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .settings-page .inline-edit-btn:hover,
+html[data-ui-theme=wise] .settings-container .inline-edit-btn:hover {
+  background: var(--accent-pale-hover) !important;
+}
+html[data-ui-theme=wise] .settings-page .inline-edit-btn:active,
+html[data-ui-theme=wise] .settings-container .inline-edit-btn:active {
+  transform: scale(0.94);
+}
+html[data-ui-theme=wise] .settings-page .avatar-actions,
+html[data-ui-theme=wise] .settings-container .avatar-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+html[data-ui-theme=wise] .settings-page .security-sub-icon,
+html[data-ui-theme=wise] .settings-container .security-sub-icon {
+  width: 44px !important;
+  height: 44px !important;
+  padding: 11px !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  background: var(--wise-canvas) !important;
+  color: var(--wise-ink) !important;
+  flex-shrink: 0;
+}
+html[data-ui-theme=wise] .settings-page .security-section-title,
+html[data-ui-theme=wise] .settings-container .security-section-title {
+  gap: 14px !important;
+}
+html[data-ui-theme=wise] .settings-page .security-section-title .row-label,
+html[data-ui-theme=wise] .settings-container .security-section-title .row-label {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .settings-page .security-section-desc,
+html[data-ui-theme=wise] .settings-page .section-desc,
+html[data-ui-theme=wise] .settings-container .security-section-desc,
+html[data-ui-theme=wise] .settings-container .section-desc {
+  color: var(--wise-mute);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+html[data-ui-theme=wise] .settings-page .passkey-item,
+html[data-ui-theme=wise] .settings-page .totp-enabled-box,
+html[data-ui-theme=wise] .settings-page .mcp-endpoint-box,
+html[data-ui-theme=wise] .settings-container .passkey-item,
+html[data-ui-theme=wise] .settings-container .totp-enabled-box,
+html[data-ui-theme=wise] .settings-container .mcp-endpoint-box {
+  border-radius: var(--wise-radius-lg) !important;
+  background: var(--wise-canvas-soft) !important;
+  border: none !important;
+  padding: 14px 16px !important;
+}
+html[data-ui-theme=wise] .settings-page .passkey-empty-box,
+html[data-ui-theme=wise] .settings-container .passkey-empty-box {
+  border-radius: var(--wise-radius-lg) !important;
+  background: var(--wise-canvas) !important;
+  border: 1.5px dashed var(--wise-border-ring) !important;
+  padding: 16px !important;
+  color: var(--wise-mute) !important;
+}
+html[data-ui-theme=wise] .settings-page .passkey-badge,
+html[data-ui-theme=wise] .settings-container .passkey-badge {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  background: var(--wise-canvas) !important;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .settings-page .theme-block,
+html[data-ui-theme=wise] .settings-container .theme-block {
+  padding: 16px 0 !important;
+  border-top: none !important;
+}
+html[data-ui-theme=wise] .settings-page .theme-block .row-label,
+html[data-ui-theme=wise] .settings-container .theme-block .row-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .settings-page .theme-card,
+html[data-ui-theme=wise] .settings-page .ui-theme-card,
+html[data-ui-theme=wise] .settings-container .theme-card,
+html[data-ui-theme=wise] .settings-container .ui-theme-card {
+  border-radius: var(--wise-radius-lg) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  background: var(--wise-canvas) !important;
+  transition: border-color 200ms var(--wise-ios-ease), transform 180ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .settings-page .theme-card:hover,
+html[data-ui-theme=wise] .settings-page .ui-theme-card:hover,
+html[data-ui-theme=wise] .settings-container .theme-card:hover,
+html[data-ui-theme=wise] .settings-container .ui-theme-card:hover {
+  border-color: var(--wise-border-strong) !important;
+}
+html[data-ui-theme=wise] .settings-page .theme-card:active,
+html[data-ui-theme=wise] .settings-page .ui-theme-card:active,
+html[data-ui-theme=wise] .settings-container .theme-card:active,
+html[data-ui-theme=wise] .settings-container .ui-theme-card:active {
+  transform: scale(0.98);
+}
+html[data-ui-theme=wise] .settings-page .theme-card.is-selected,
+html[data-ui-theme=wise] .settings-page .ui-theme-card.is-selected,
+html[data-ui-theme=wise] .settings-container .theme-card.is-selected,
+html[data-ui-theme=wise] .settings-container .ui-theme-card.is-selected {
+  border: 2px solid var(--el-color-primary) !important;
+}
+html[data-ui-theme=wise] .settings-page .accent-swatch,
+html[data-ui-theme=wise] .settings-container .accent-swatch {
+  border: 2px solid transparent;
+  transition: transform 180ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .settings-page .accent-swatch.active,
+html[data-ui-theme=wise] .settings-container .accent-swatch.active {
+  border-color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .settings-page .danger-card,
+html[data-ui-theme=wise] .settings-container .danger-card {
+  border-color: transparent !important;
+}
+html[data-ui-theme=wise] .settings-page .danger-card .danger-title,
+html[data-ui-theme=wise] .settings-container .danger-card .danger-title {
+  color: #D03238 !important;
+}
+html[data-ui-theme=wise] .settings-page .el-button.opt-button,
+html[data-ui-theme=wise] .settings-page .el-button--primary.opt-button,
+html[data-ui-theme=wise] .settings-container .el-button.opt-button,
+html[data-ui-theme=wise] .settings-container .el-button--primary.opt-button {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas-soft) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html[data-ui-theme=wise] .settings-page .el-button.opt-button:hover,
+html[data-ui-theme=wise] .settings-page .el-button--primary.opt-button:hover,
+html[data-ui-theme=wise] .settings-container .el-button.opt-button:hover,
+html[data-ui-theme=wise] .settings-container .el-button--primary.opt-button:hover {
+  background: var(--wise-canvas-muted) !important;
+  border-color: var(--wise-border-strong) !important;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .settings-page .el-select__wrapper,
+html[data-ui-theme=wise] .settings-container .el-select__wrapper {
+  min-height: 36px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  background: var(--wise-canvas-soft) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+}
+html[data-ui-theme=wise] .settings-page .el-input-number .el-input__wrapper,
+html[data-ui-theme=wise] .settings-container .el-input-number .el-input__wrapper {
+  background: var(--wise-canvas-soft) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+}
+html[data-ui-theme=wise] .settings-page .concerning-item,
+html[data-ui-theme=wise] .settings-container .concerning-item {
+  padding: 10px 0;
+  font-size: 14.5px;
+  color: var(--wise-body);
+}
+html[data-ui-theme=wise] .settings-page .about .concerning-item a,
+html[data-ui-theme=wise] .settings-container .about .concerning-item a {
+  color: var(--el-color-primary);
+  font-weight: 700;
+}
+html[data-ui-theme=wise] .settings-container {
+  /* High-specificity override so primary opt-button is a refined neutral circular surface button */
+}
+html[data-ui-theme=wise] .settings-container .el-button.el-button--primary.opt-button:not(.is-plain):not(.is-text):not(.is-link),
+html[data-ui-theme=wise] .settings-container .el-button.opt-button {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  background: var(--wise-surface-elevated, var(--wise-canvas)) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+html[data-ui-theme=wise] .settings-container .el-button.el-button--primary.opt-button:not(.is-plain):not(.is-text):not(.is-link):hover,
+html[data-ui-theme=wise] .settings-container .el-button.opt-button:hover {
+  background: var(--wise-canvas-hover) !important;
+  border-color: var(--wise-border-strong) !important;
+  color: var(--wise-ink) !important;
+}
+html[data-ui-theme=wise] .analysis-scroll {
+  background: var(--wise-canvas);
+}
+html[data-ui-theme=wise] .analysis {
+  max-width: var(--wise-wide-max);
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background: var(--wise-canvas) !important;
+  padding: 12px 24px 44px !important;
+  gap: 16px !important;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .analysis {
+    padding: 8px 16px calc(104px + var(--safe-bottom)) !important;
+    gap: 12px !important;
+  }
+}
+html[data-ui-theme=wise] .analysis .number,
+html[data-ui-theme=wise] .analysis .picture,
+html[data-ui-theme=wise] .analysis .picture-cs {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .analysis .number {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+html[data-ui-theme=wise] .analysis .number-item,
+html[data-ui-theme=wise] .analysis .picture-item,
+html[data-ui-theme=wise] .analysis .picture-cs-item {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--wise-canvas-soft) !important;
+  border-radius: var(--wise-radius-xl) !important;
+  border: none !important;
+}
+html[data-ui-theme=wise] .analysis .picture-item .title,
+html[data-ui-theme=wise] .analysis .picture-cs-item .title {
+  font-family: var(--wise-display-font);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .analysis .number-item {
+  padding: 22px 24px !important;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .analysis .number-item {
+    padding: 16px 14px !important;
+  }
+}
+html[data-ui-theme=wise] .analysis .number-item .left > div:first-child {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wise-mute);
+}
+html[data-ui-theme=wise] .analysis .number-item .el-statistic__number {
+  font-family: var(--wise-display-font);
+  font-size: 36px !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--wise-ink);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .analysis .number-item .el-statistic__number {
+    font-size: 26px !important;
+  }
+}
+html[data-ui-theme=wise] .analysis .number-item .count-icon {
+  width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50% !important;
+  background: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring);
+  color: var(--wise-ink) !important;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .analysis .number-item .count-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+html[data-ui-theme=wise] .analysis .number-item .top {
+  min-width: 0;
+  gap: 8px;
+}
+html[data-ui-theme=wise] .analysis .number-item .left {
+  min-width: 0;
+  flex: 1;
+}
+html[data-ui-theme=wise] .analysis .number-item .delete-ratio {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--wise-border);
+  font-size: 12.5px;
+  color: var(--wise-mute);
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .analysis .number-item .delete-ratio {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 5px !important;
+    font-size: 11.5px !important;
+  }
+}
+html[data-ui-theme=wise] .analysis .number-item .delete-ratio .normal {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--wise-radius-pill);
+  background: #E2F6D5;
+  color: #054D28;
+  font-weight: 700;
+}
+html[data-ui-theme=wise] .analysis .number-item .delete-ratio .deleted {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: var(--wise-radius-pill);
+  background: #FDECEC;
+  color: #A72027;
+  font-weight: 700;
+}
+html[data-ui-theme=wise].dark .analysis .number-item .delete-ratio .normal {
+  background: rgba(46, 173, 75, 0.18);
+  color: #6EE78F;
+}
+html[data-ui-theme=wise].dark .analysis .number-item .delete-ratio .deleted {
+  background: rgba(208, 50, 56, 0.2);
+  color: #FF8A8E;
+}
+html[data-ui-theme=wise] .user-box,
+html[data-ui-theme=wise] .perm-box,
+html[data-ui-theme=wise] .reg-key {
+  background: var(--wise-canvas) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Center both toolbar and content at exact same wide max-width */
+  /* User & Role tables */
+  /* Invite Keys Grid Cards (Unified Flat Soft-Stone 20px Cards) */
+}
+html[data-ui-theme=wise] .user-box > .header-actions,
+html[data-ui-theme=wise] .user-box > .ptr-wrap,
+html[data-ui-theme=wise] .perm-box > .header-actions,
+html[data-ui-theme=wise] .perm-box > .ptr-wrap,
+html[data-ui-theme=wise] .reg-key > .header-actions,
+html[data-ui-theme=wise] .reg-key > .ptr-wrap {
+  width: 100% !important;
+  max-width: var(--wise-wide-max) !important;
+  box-sizing: border-box !important;
+}
+html[data-ui-theme=wise] .user-box .header-actions,
+html[data-ui-theme=wise] .perm-box .header-actions,
+html[data-ui-theme=wise] .reg-key .header-actions {
+  min-height: 60px;
+  padding: 10px 24px !important;
+  gap: 10px !important;
+  background: var(--wise-canvas) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  flex-wrap: wrap;
+  align-items: center;
+  /* First button (+) accented like a primary Wise action circle */
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .user-box .header-actions,
+  html[data-ui-theme=wise] .perm-box .header-actions,
+  html[data-ui-theme=wise] .reg-key .header-actions {
+    padding: 8px 14px !important;
+    gap: 8px !important;
+  }
+}
+html[data-ui-theme=wise] .user-box .header-actions .icon,
+html[data-ui-theme=wise] .user-box .header-actions .wise-action-btn,
+html[data-ui-theme=wise] .perm-box .header-actions .icon,
+html[data-ui-theme=wise] .perm-box .header-actions .wise-action-btn,
+html[data-ui-theme=wise] .reg-key .header-actions .icon,
+html[data-ui-theme=wise] .reg-key .header-actions .wise-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 180ms var(--wise-ios-ease), border-color 180ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .user-box .header-actions .icon:hover,
+html[data-ui-theme=wise] .user-box .header-actions .wise-action-btn:hover,
+html[data-ui-theme=wise] .perm-box .header-actions .icon:hover,
+html[data-ui-theme=wise] .perm-box .header-actions .wise-action-btn:hover,
+html[data-ui-theme=wise] .reg-key .header-actions .icon:hover,
+html[data-ui-theme=wise] .reg-key .header-actions .wise-action-btn:hover {
+  background: var(--wise-canvas-soft) !important;
+  border-color: var(--wise-border-strong) !important;
+}
+html[data-ui-theme=wise] .user-box .header-actions .icon:active,
+html[data-ui-theme=wise] .user-box .header-actions .wise-action-btn:active,
+html[data-ui-theme=wise] .perm-box .header-actions .icon:active,
+html[data-ui-theme=wise] .perm-box .header-actions .wise-action-btn:active,
+html[data-ui-theme=wise] .reg-key .header-actions .icon:active,
+html[data-ui-theme=wise] .reg-key .header-actions .wise-action-btn:active {
+  transform: scale(0.92);
+}
+html[data-ui-theme=wise] .user-box .header-actions .wise-action-btn:first-child,
+html[data-ui-theme=wise] .perm-box .header-actions .wise-action-btn:first-child,
+html[data-ui-theme=wise] .reg-key .header-actions .wise-action-btn:first-child {
+  background: var(--el-color-primary) !important;
+  border-color: transparent !important;
+  color: var(--accent-on-primary, #FFFFFF) !important;
+}
+html[data-ui-theme=wise] .user-box .header-actions .wise-action-btn:first-child:hover,
+html[data-ui-theme=wise] .perm-box .header-actions .wise-action-btn:first-child:hover,
+html[data-ui-theme=wise] .reg-key .header-actions .wise-action-btn:first-child:hover {
+  background: var(--accent-hover, var(--el-color-primary-dark-2)) !important;
+}
+html[data-ui-theme=wise] .user-box .header-actions .search,
+html[data-ui-theme=wise] .perm-box .header-actions .search,
+html[data-ui-theme=wise] .reg-key .header-actions .search {
+  flex: 0 1 240px;
+  min-width: 150px;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .user-box .header-actions .search,
+  html[data-ui-theme=wise] .perm-box .header-actions .search,
+  html[data-ui-theme=wise] .reg-key .header-actions .search {
+    flex: 1 1 140px;
+  }
+}
+html[data-ui-theme=wise] .user-box .header-actions .search-input .el-input__wrapper,
+html[data-ui-theme=wise] .perm-box .header-actions .search-input .el-input__wrapper,
+html[data-ui-theme=wise] .reg-key .header-actions .search-input .el-input__wrapper {
+  height: 38px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  background: var(--wise-canvas-soft) !important;
+  border: 1px solid transparent !important;
+  padding: 0 14px !important;
+}
+html[data-ui-theme=wise] .user-box .header-actions .search-input .el-input__wrapper.is-focus,
+html[data-ui-theme=wise] .perm-box .header-actions .search-input .el-input__wrapper.is-focus,
+html[data-ui-theme=wise] .reg-key .header-actions .search-input .el-input__wrapper.is-focus {
+  background: var(--wise-canvas) !important;
+  border-color: var(--el-color-primary) !important;
+}
+html[data-ui-theme=wise] .user-box .header-actions .status-select .el-select__wrapper,
+html[data-ui-theme=wise] .perm-box .header-actions .status-select .el-select__wrapper,
+html[data-ui-theme=wise] .reg-key .header-actions .status-select .el-select__wrapper {
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  background: var(--wise-canvas-soft) !important;
+  border: 1px solid transparent !important;
+  padding: 0 14px !important;
+}
+html[data-ui-theme=wise] .user-box .scrollbar,
+html[data-ui-theme=wise] .user-box .perm-scrollbar,
+html[data-ui-theme=wise] .perm-box .scrollbar,
+html[data-ui-theme=wise] .perm-box .perm-scrollbar,
+html[data-ui-theme=wise] .reg-key .scrollbar,
+html[data-ui-theme=wise] .reg-key .perm-scrollbar {
+  padding: 4px 24px 24px !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .user-box .scrollbar,
+  html[data-ui-theme=wise] .user-box .perm-scrollbar,
+  html[data-ui-theme=wise] .perm-box .scrollbar,
+  html[data-ui-theme=wise] .perm-box .perm-scrollbar,
+  html[data-ui-theme=wise] .reg-key .scrollbar,
+  html[data-ui-theme=wise] .reg-key .perm-scrollbar {
+    padding: 4px 14px calc(104px + var(--safe-bottom)) !important;
+  }
+}
+html[data-ui-theme=wise] .user-box .el-table .email-row,
+html[data-ui-theme=wise] .perm-box .el-table .email-row,
+html[data-ui-theme=wise] .reg-key .el-table .email-row {
+  font-weight: 700;
+  color: var(--wise-ink);
+  font-size: 14px;
+}
+html[data-ui-theme=wise] .user-box .el-table .role-name,
+html[data-ui-theme=wise] .perm-box .el-table .role-name,
+html[data-ui-theme=wise] .reg-key .el-table .role-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .user-box .el-table .description,
+html[data-ui-theme=wise] .perm-box .el-table .description,
+html[data-ui-theme=wise] .reg-key .el-table .description {
+  color: var(--wise-body);
+  font-size: 13.5px;
+}
+html[data-ui-theme=wise] .user-box .el-table .type,
+html[data-ui-theme=wise] .perm-box .el-table .type,
+html[data-ui-theme=wise] .reg-key .el-table .type {
+  font-weight: 600;
+  color: var(--wise-body);
+}
+html[data-ui-theme=wise] .user-box .pagination,
+html[data-ui-theme=wise] .perm-box .pagination,
+html[data-ui-theme=wise] .reg-key .pagination {
+  padding: 18px 0 8px !important;
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] .user-box .pagination,
+  html[data-ui-theme=wise] .perm-box .pagination,
+  html[data-ui-theme=wise] .reg-key .pagination {
+    padding-bottom: calc(96px + var(--safe-bottom)) !important;
+  }
+}
+html[data-ui-theme=wise] .user-box .code-box,
+html[data-ui-theme=wise] .perm-box .code-box,
+html[data-ui-theme=wise] .reg-key .code-box {
+  padding: 6px 0 16px !important;
+  gap: 14px !important;
+}
+html[data-ui-theme=wise] .user-box .code-item,
+html[data-ui-theme=wise] .perm-box .code-item,
+html[data-ui-theme=wise] .reg-key .code-item {
+  border-radius: var(--wise-radius-xl) !important;
+  border: 1px solid transparent !important;
+  background: var(--wise-canvas-soft) !important;
+  padding: 18px 20px !important;
+  transition: background-color 180ms var(--wise-ios-ease), border-color 180ms var(--wise-ios-ease), transform 180ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .user-box .code-item:hover,
+html[data-ui-theme=wise] .perm-box .code-item:hover,
+html[data-ui-theme=wise] .reg-key .code-item:hover {
+  border-color: var(--wise-border-ring) !important;
+}
+html[data-ui-theme=wise] .user-box .code-item .code,
+html[data-ui-theme=wise] .perm-box .code-item .code,
+html[data-ui-theme=wise] .reg-key .code-item .code {
+  font-family: var(--wise-display-font);
+  font-size: 18px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.01em;
+  color: var(--wise-ink) !important;
+  background: var(--wise-canvas);
+  padding: 4px 12px;
+  border-radius: var(--wise-radius-pill);
+  border: 1px solid var(--wise-border-ring);
+  display: inline-block;
+  transition: background-color 160ms var(--wise-ios-ease), transform 140ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .user-box .code-item .code:hover,
+html[data-ui-theme=wise] .perm-box .code-item .code:hover,
+html[data-ui-theme=wise] .reg-key .code-item .code:hover {
+  background: var(--accent-pale);
+  border-color: transparent;
+  color: var(--accent-deep, var(--el-color-primary)) !important;
+}
+html[data-ui-theme=wise] .user-box .code-item .code:active,
+html[data-ui-theme=wise] .perm-box .code-item .code:active,
+html[data-ui-theme=wise] .reg-key .code-item .code:active {
+  transform: scale(0.96);
+}
+html[data-ui-theme=wise] .user-box .code-item .info-left-item,
+html[data-ui-theme=wise] .perm-box .code-item .info-left-item,
+html[data-ui-theme=wise] .reg-key .code-item .info-left-item {
+  color: var(--wise-body);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+html[data-ui-theme=wise] .user-box .code-item .setting-trigger,
+html[data-ui-theme=wise] .perm-box .code-item .setting-trigger,
+html[data-ui-theme=wise] .reg-key .code-item .setting-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  transition: background-color 160ms var(--wise-ios-ease), transform 160ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .user-box .code-item .setting-trigger:hover,
+html[data-ui-theme=wise] .perm-box .code-item .setting-trigger:hover,
+html[data-ui-theme=wise] .reg-key .code-item .setting-trigger:hover {
+  background: var(--wise-canvas-hover) !important;
+}
+html[data-ui-theme=wise] .user-box .code-item .setting-trigger:active,
+html[data-ui-theme=wise] .perm-box .code-item .setting-trigger:active,
+html[data-ui-theme=wise] .reg-key .code-item .setting-trigger:active {
+  transform: scale(0.91);
+}
+html[data-ui-theme=wise] .el-tree {
+  background: transparent !important;
+  color: var(--wise-ink);
+}
+html[data-ui-theme=wise] .el-tree .el-tree-node__content {
+  height: 36px;
+  border-radius: 10px;
+  transition: background-color 160ms var(--wise-ios-ease);
+}
+html[data-ui-theme=wise] .el-tree .el-tree-node__content:hover {
+  background: var(--wise-canvas-soft);
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] {
+    /* Tighter, crisper portrait section rhythm for Settings & System Settings */
+    /* Hide unused floating empty checkbox on mobile Inbox until selection mode starts */
+    /* Replace cramped desktop tables & 6-icon toolbars on Users & Roles with native Wise mobile lists */
+    /* Open Wise App Mobile List Rows (Wise Images #2, #4, #5) */
+  }
+  html[data-ui-theme=wise] .settings-page .setting-card,
+  html[data-ui-theme=wise] .settings-container .settings-card {
+    padding: 14px 0 16px !important;
+  }
+  html[data-ui-theme=wise] .settings-page .card-header,
+  html[data-ui-theme=wise] .settings-container .card-title {
+    padding: 0 0 8px !important;
+    font-size: 18.5px !important;
+  }
+  html[data-ui-theme=wise] .settings-page .security-section {
+    padding: 9px 0 !important;
+  }
+  html[data-ui-theme=wise] .email-container .header-actions:not(.is-selecting) {
+    padding: 2px 20px 8px !important;
+    min-height: 36px !important;
+  }
+  html[data-ui-theme=wise] .email-container .header-actions:not(.is-selecting) .el-checkbox {
+    display: none !important;
+  }
+  html[data-ui-theme=wise] .email-container .header-actions:not(.is-selecting) .header-left {
+    display: none !important;
+  }
+  html[data-ui-theme=wise] .email-container .header-actions:not(.is-selecting) .header-right {
+    width: 100%;
+    justify-content: space-between !important;
+  }
+  html[data-ui-theme=wise] .user-box > .header-actions,
+  html[data-ui-theme=wise] .user-box .el-table,
+  html[data-ui-theme=wise] .perm-box > .header-actions,
+  html[data-ui-theme=wise] .perm-box .el-table {
+    display: none !important;
+  }
+  html[data-ui-theme=wise] .wise-mobile-user-controls,
+  html[data-ui-theme=wise] .wise-mobile-role-controls {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2px 18px 14px;
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+  }
+  html[data-ui-theme=wise] .wise-filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  html[data-ui-theme=wise] .wise-filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  html[data-ui-theme=wise] .wise-filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ui-theme=wise] .wise-filter-pill {
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: var(--wise-radius-pill);
+    background: var(--wise-canvas);
+    border: 1px solid var(--wise-border-ring);
+    color: var(--wise-body);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 180ms var(--wise-ios-ease);
+  }
+  html[data-ui-theme=wise] .wise-filter-pill:active {
+    transform: scale(0.95);
+  }
+  html[data-ui-theme=wise] .wise-filter-pill.active {
+    border: 1.5px solid var(--wise-border-ink);
+    color: var(--wise-ink);
+  }
+  html[data-ui-theme=wise] .wise-add-pill {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: var(--wise-radius-pill);
+    background: var(--el-color-primary);
+    border: none;
+    color: var(--accent-on-primary, #FFFFFF);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    width: fit-content;
+    transition: transform 160ms var(--wise-ios-press), background-color 180ms var(--wise-ios-ease);
+  }
+  html[data-ui-theme=wise] .wise-add-pill:active {
+    transform: scale(0.95);
+  }
+  html[data-ui-theme=wise] .wise-search-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  html[data-ui-theme=wise] .wise-mobile-search-input {
+    flex: 1;
+    min-width: 0;
+  }
+  html[data-ui-theme=wise] .wise-mobile-search-input .el-input__wrapper {
+    height: 40px !important;
+    border-radius: var(--wise-radius-pill) !important;
+    background: var(--wise-canvas-soft) !important;
+    border: 1px solid transparent !important;
+    padding: 0 16px !important;
+  }
+  html[data-ui-theme=wise] .wise-mobile-search-input .el-input__wrapper.is-focus {
+    background: var(--wise-canvas) !important;
+    border-color: var(--el-color-primary) !important;
+  }
+  html[data-ui-theme=wise] .wise-circle-tool {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--wise-canvas-soft);
+    border: 1px solid var(--wise-border-ring);
+    color: var(--wise-ink);
+    cursor: pointer;
+    transition: background-color 160ms var(--wise-ios-ease), transform 150ms var(--wise-ios-press);
+  }
+  html[data-ui-theme=wise] .wise-circle-tool:active {
+    transform: scale(0.92);
+  }
+  html[data-ui-theme=wise] .wise-mobile-list {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 4px 16px;
+  }
+  html[data-ui-theme=wise] .wise-mobile-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 6px;
+    border-radius: var(--wise-radius-lg);
+    cursor: pointer;
+    transition: background-color 160ms var(--wise-ios-ease), transform 150ms var(--wise-ios-press);
+  }
+  html[data-ui-theme=wise] .wise-mobile-row:active {
+    background: var(--wise-canvas-soft);
+    transform: scale(0.988);
+  }
+  html[data-ui-theme=wise] .wise-mobile-avatar {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent-pale);
+    color: var(--accent-deep, var(--el-color-primary));
+    font-size: 16px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html[data-ui-theme=wise] .wise-mobile-icon-ring {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--wise-canvas);
+    border: 1px solid var(--wise-border-ring);
+    color: var(--wise-ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html[data-ui-theme=wise] .wise-mobile-row-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  html[data-ui-theme=wise] .wise-mobile-row-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--wise-ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-ui-theme=wise] .wise-mobile-row-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--wise-mute);
+  }
+  html[data-ui-theme=wise] .wise-mini-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    border-radius: var(--wise-radius-pill);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  html[data-ui-theme=wise] .wise-mini-pill.is-accent {
+    background: var(--accent-pale);
+    color: var(--accent-deep, var(--el-color-primary));
+  }
+  html[data-ui-theme=wise] .wise-mini-pill.is-danger {
+    background: #FDECEC;
+    color: #A72027;
+  }
+  html[data-ui-theme=wise] .wise-mini-pill.is-muted {
+    background: var(--wise-canvas-soft);
+    color: var(--wise-mute);
+  }
+  html[data-ui-theme=wise] .wise-mobile-row-action {
+    flex-shrink: 0;
+  }
+}
+html[data-ui-theme=wise] .trash-banner {
+  margin: 0 20px 6px !important;
+  padding: 4px 0 12px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--wise-border) !important;
+  box-shadow: none !important;
+  gap: 12px !important;
+  color: var(--wise-mute) !important;
+}
+html[data-ui-theme=wise] .trash-banner .trash-banner-text {
+  display: flex;
+  align-items: center;
+  gap: 8px !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--wise-mute) !important;
+}
+html[data-ui-theme=wise] .trash-banner .trash-banner-badge {
+  flex-shrink: 0;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  color: var(--wise-mute);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-ui-theme=wise] .trash-banner .el-button {
+  height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: var(--wise-radius-pill) !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: #FDECEC !important;
+  color: #A72027 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  flex-shrink: 0;
+  transition: background-color 160ms var(--wise-ios-ease), transform 140ms var(--wise-ios-press);
+}
+html[data-ui-theme=wise] .trash-banner .el-button:hover:not(.is-disabled) {
+  background: #FBD9D9 !important;
+  color: #8E1920 !important;
+}
+html[data-ui-theme=wise] .trash-banner .el-button:active:not(.is-disabled) {
+  transform: scale(0.95);
+}
+html[data-ui-theme=wise] .trash-banner .el-button.is-disabled {
+  background: var(--wise-canvas-soft) !important;
+  color: var(--wise-mute) !important;
+  opacity: 0.55 !important;
+}
+html[data-ui-theme=wise].dark .trash-banner .el-button {
+  background: rgba(248, 113, 113, 0.14) !important;
+  color: #FCA5A5 !important;
+}
+html[data-ui-theme=wise].dark .trash-banner .el-button:hover:not(.is-disabled) {
+  background: rgba(248, 113, 113, 0.22) !important;
+  color: #FECACA !important;
+}
+html[data-ui-theme=wise].dark .trash-banner .el-button.is-disabled {
+  background: var(--wise-canvas-soft) !important;
+  color: var(--wise-mute) !important;
+}
+html[data-ui-theme=wise] .email-container .trash-remain-tag {
+  border: none !important;
+  background: var(--wise-canvas-soft) !important;
+  color: var(--wise-mute) !important;
+  font-weight: 700 !important;
+  padding: 2px 9px !important;
+}
+@media (max-width: 767px) {
+  html[data-ui-theme=wise] {
+    /* Inbox / Mail list: exact 18px left & right */
+    /* Ensure virtual email list clears floating dock so noMoreData is never obscured */
+    /* Email Detail reading sheet: exact 18px */
+    /* Personal Settings & System Settings: exact 18px left & right */
+    /* Analytics: exact 18px left & right */
+    /* Users, Roles, Invite Keys: exact 18px left & right */
+  }
+  html[data-ui-theme=wise] .email-container .header-actions,
+  html[data-ui-theme=wise] .email-container .header-actions:not(.is-selecting) {
+    padding: 2px 18px 8px !important;
+  }
+  html[data-ui-theme=wise] .trash-banner {
+    margin: 0 18px 6px !important;
+    padding: 2px 0 12px !important;
+    border-radius: 0 !important;
+    gap: 10px !important;
+  }
+  html[data-ui-theme=wise] .trash-banner .trash-banner-text {
+    font-size: 12.5px !important;
+    gap: 7px !important;
+  }
+  html[data-ui-theme=wise] .trash-banner .el-button {
+    height: 30px !important;
+    padding: 0 12px !important;
+    font-size: 12px !important;
+  }
+  html[data-ui-theme=wise] .email-container .email-row {
+    margin: 0 8px !important;
+    padding: 9px 10px !important;
+  }
+  html[data-ui-theme=wise] .email-container .email-row .mobile-row-avatar {
+    margin: 0 14px 0 0 !important;
+  }
+  html[data-ui-theme=wise] .email-container .email-row .title {
+    padding-right: 0 !important;
+    min-width: 0 !important;
+  }
+  html[data-ui-theme=wise] .email-container .email-row .email-sender,
+  html[data-ui-theme=wise] .email-container .email-row .phone-time,
+  html[data-ui-theme=wise] .email-container .email-row .email-right {
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
+  html[data-ui-theme=wise] .email-container .virtual > div {
+    box-sizing: content-box !important;
+    padding-bottom: calc(118px + var(--safe-bottom)) !important;
+  }
+  html[data-ui-theme=wise] .email-container .noLoading {
+    padding: 16px 0 24px !important;
+    font-size: 13px !important;
+    color: var(--wise-mute) !important;
+  }
+  html[data-ui-theme=wise] .box .header-actions {
+    padding: 8px 18px !important;
+  }
+  html[data-ui-theme=wise] .box .container {
+    padding: 10px 18px calc(40px + var(--safe-bottom)) !important;
+  }
+  html[data-ui-theme=wise] .settings-page .box,
+  html[data-ui-theme=wise] .settings-container .card-grid {
+    padding: 6px 18px calc(104px + var(--safe-bottom)) !important;
+  }
+  html[data-ui-theme=wise] .settings-page .setting-row,
+  html[data-ui-theme=wise] .settings-container .setting-item {
+    margin: 0 !important;
+    padding: 10px 0 !important;
+  }
+  html[data-ui-theme=wise] .analysis {
+    padding: 6px 18px calc(104px + var(--safe-bottom)) !important;
+  }
+  html[data-ui-theme=wise] .wise-mobile-user-controls,
+  html[data-ui-theme=wise] .wise-mobile-role-controls,
+  html[data-ui-theme=wise] .reg-key > .header-actions {
+    padding: 2px 18px 12px !important;
+  }
+  html[data-ui-theme=wise] .reg-key > .header-actions {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+  html[data-ui-theme=wise] .reg-key > .header-actions .search {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+  }
+  html[data-ui-theme=wise] .reg-key > .header-actions .search-input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  html[data-ui-theme=wise] .reg-key > .header-actions .icon.wise-action-btn {
+    flex-shrink: 0 !important;
+  }
+  html[data-ui-theme=wise] .reg-key .code-box {
+    padding: 0 !important;
+    grid-template-columns: 1fr !important;
+  }
+  html[data-ui-theme=wise] .user-box .scrollbar,
+  html[data-ui-theme=wise] .perm-box .perm-scrollbar,
+  html[data-ui-theme=wise] .reg-key .scrollbar {
+    padding: 2px 18px calc(104px + var(--safe-bottom)) !important;
+  }
+  html[data-ui-theme=wise] .wise-mobile-list {
+    padding: 0 0 16px !important;
+  }
+  html[data-ui-theme=wise] .wise-mobile-row {
+    margin: 0 -8px !important;
+    padding: 10px 8px !important;
+  }
+}

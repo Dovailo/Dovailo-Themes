@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none">
+  <rect width="320" height="180" rx="12" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="319" height="179" rx="11.5" stroke="#E5E7EB"/>
+  <!-- Clean white sidebar -->
+  <rect x="14" y="18" width="52" height="18" rx="9" fill="#2563EB"/>
+  <rect x="24" y="25" width="32" height="4" rx="2" fill="#FFFFFF"/>
+  <rect x="14" y="48" width="56" height="20" rx="10" fill="#EFF6FF"/>
+  <rect x="22" y="56" width="34" height="4" rx="2" fill="#2563EB"/>
+  <rect x="14" y="76" width="56" height="16" rx="8" fill="#F3F4F6"/>
+  <rect x="14" y="100" width="48" height="16" rx="8" fill="#F3F4F6"/>
+  <rect x="14" y="124" width="52" height="16" rx="8" fill="#F3F4F6"/>
+  <!-- Hairline divider -->
+  <line x1="82" y1="14" x2="82" y2="166" stroke="#F1F5F9" stroke-width="1"/>
+  <!-- Top pill search bar & circular avatar -->
+  <rect x="96" y="16" width="166" height="22" rx="11" fill="#F3F4F6"/>
+  <rect x="108" y="25" width="64" height="4" rx="2" fill="#9CA3AF"/>
+  <circle cx="294" cy="27" r="11" fill="#0E0F0F"/>
+  <!-- Crisp flat mail rows -->
+  <rect x="96" y="50" width="210" height="30" rx="10" fill="#F8FAFC"/>
+  <circle cx="112" cy="65" r="8" fill="#DBEAFE"/>
+  <rect x="128" y="59" width="94" height="5" rx="2.5" fill="#0E0F0F"/>
+  <rect x="128" y="69" width="142" height="4" rx="2" fill="#9CA3AF"/>
+
+  <rect x="96" y="88" width="210" height="30" rx="10" fill="#FFFFFF" stroke="#EEF0F3"/>
+  <circle cx="112" cy="103" r="8" fill="#F3F4F6"/>
+  <rect x="128" y="97" width="80" height="5" rx="2.5" fill="#454647"/>
+  <rect x="128" y="107" width="128" height="4" rx="2" fill="#9CA3AF"/>
+
+  <rect x="96" y="126" width="210" height="30" rx="10" fill="#FFFFFF" stroke="#EEF0F3"/>
+  <circle cx="112" cy="141" r="8" fill="#F3F4F6"/>
+  <rect x="128" y="135" width="108" height="5" rx="2.5" fill="#454647"/>
+  <rect x="128" y="145" width="116" height="4" rx="2" fill="#9CA3AF"/>
+</svg>

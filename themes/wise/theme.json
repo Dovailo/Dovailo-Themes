@@ -1,0 +1,45 @@
+{
+  "id": "wise",
+  "name": "Wise UI",
+  "version": "1.0.0",
+  "specVersion": 1,
+  "author": "Dovailo",
+  "description": "灵感源自 Wise 与 iOS 的极简高对比度界面：零阴影纯色画布、随强调色和谐调制的浅/深色表面、全胶囊按钮与 iOS 弹性动效。",
+  "preview": "preview.svg",
+  "entry": "entry.js",
+  "styles": [
+    "style.css"
+  ],
+  "variables": {
+    "light": {
+      "--wise-canvas": "#FFFFFF",
+      "--wise-canvas-soft": "#F3F4F6",
+      "--wise-canvas-muted": "#EAECEF",
+      "--wise-canvas-hover": "#E1E4E8",
+      "--wise-surface-elevated": "#FFFFFF",
+      "--wise-ink": "#0E0F0F",
+      "--wise-body": "#454647",
+      "--wise-mute": "#6E7072",
+      "--el-bg-color": "#FFFFFF",
+      "--el-bg-color-page": "#FFFFFF",
+      "--settings-page-background": "#FFFFFF",
+      "--aside-backgound": "#FFFFFF"
+    },
+    "dark": {
+      "--wise-canvas": "#111112",
+      "--wise-canvas-soft": "#1B1B1D",
+      "--wise-canvas-muted": "#242527",
+      "--wise-canvas-hover": "#2E2F32",
+      "--wise-surface-elevated": "#1C1D1F",
+      "--wise-ink": "#F3F4F5",
+      "--wise-body": "#C2C4C6",
+      "--wise-mute": "#8A8C8F",
+      "--el-bg-color": "#111112",
+      "--el-bg-color-page": "#111112",
+      "--settings-page-background": "#111112",
+      "--aside-backgound": "#111112"
+    }
+  },
+  "slots": [],
+  "widgets": []
+}
