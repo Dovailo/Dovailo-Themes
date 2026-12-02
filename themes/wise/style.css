@@ -3222,3 +3222,145 @@ html[data-ui-theme=wise] .email-container .trash-remain-tag {
     padding: 10px 8px !important;
   }
 }
+
+
+/* ==========================================================================
+   3B Standalone Theme Visual Parity Patch
+   Aligns direct-SVG buttons, hamburger wrap, account receive chip, and trash badge
+   1:1 with origin/wise_ui without modifying host Vue templates.
+   ========================================================================== */
+html[data-ui-theme="wise"] svg.wise-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Hamburger dual-mode SVG & prevent classic 180deg flip */
+html[data-ui-theme="wise"] .layout-header .hamburger-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  cursor: pointer;
+}
+
+html[data-ui-theme="wise"] .layout-header .hamburger-wrap svg.hamburger,
+html[data-ui-theme="wise"] .layout-header .hamburger-wrap svg.hamburger.is-active {
+  transform: none !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+html[data-ui-theme="wise"] .wise-hamburger-mobile {
+  display: none;
+}
+
+html[data-ui-theme="wise"] .wise-hamburger-desktop {
+  display: inline;
+}
+
+@media (max-width: 1024px) {
+  html[data-ui-theme="wise"] .wise-hamburger-mobile {
+    display: inline;
+  }
+
+  html[data-ui-theme="wise"] .wise-hamburger-desktop {
+    display: none;
+  }
+}
+
+/* Account head-opt: direct <svg class="icon"> rendered as exact 36x36 circular buttons */
+html[data-ui-theme="wise"] .account-box .head-opt svg.icon.wise-svg-circle-btn {
+  display: block !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  background: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+  cursor: pointer;
+  flex-shrink: 0 !important;
+}
+
+html[data-ui-theme="wise"] .account-box .head-opt svg.icon.wise-circle-36-18 {
+  padding: 8px !important;
+}
+
+html[data-ui-theme="wise"] .account-box .head-opt svg.icon.wise-circle-36-17 {
+  padding: 8.5px !important;
+}
+
+html[data-ui-theme="wise"] .account-box .head-opt svg.icon.wise-svg-circle-btn:hover {
+  background: var(--wise-canvas-soft) !important;
+  border-color: var(--wise-border-strong) !important;
+  color: var(--wise-ink) !important;
+}
+
+/* Account card receive chip directly on .opt-icon-wrap */
+html[data-ui-theme="wise"] .account-box .item .opt .send-email .opt-icon-wrap.wise-receive-chip {
+  background: var(--wise-canvas) !important;
+  border: 1px solid var(--wise-border-ring) !important;
+  color: var(--wise-ink) !important;
+}
+
+html[data-ui-theme="wise"] .account-box .item .opt .send-email .opt-icon-wrap.wise-receive-chip:hover {
+  background: var(--wise-canvas-hover) !important;
+  border-color: var(--wise-border-strong) !important;
+}
+
+html[data-ui-theme="wise"] .account-box .item .opt .send-email .opt-icon-wrap.wise-receive-chip.is-all {
+  background: var(--accent-pale) !important;
+  border-color: transparent !important;
+  color: var(--accent-deep, var(--el-color-primary)) !important;
+}
+
+html[data-ui-theme="wise"] .account-box .item .opt .send-email .opt-icon-wrap.wise-receive-chip.is-all:hover {
+  background: var(--accent-pale-hover) !important;
+}
+
+/* Account card el-card flat border/shadow parity */
+html[data-ui-theme="wise"] .account-box .el-card.item {
+  box-shadow: none !important;
+}
+
+html[data-ui-theme="wise"] .account-box .el-card.item .el-card__body {
+  padding: 0 !important;
+}
+
+/* Admin header-actions direct <svg class="icon"> rendered as exact 38x38 circular buttons */
+html[data-ui-theme="wise"] .perm-box .header-actions > svg.icon.wise-circle-38-18,
+html[data-ui-theme="wise"] .reg-key-box .header-actions svg.icon.wise-circle-38-18,
+html[data-ui-theme="wise"] .user-box .header-actions svg.icon.wise-circle-38-18 {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 9px !important;
+  box-sizing: border-box !important;
+}
+
+/* Trash banner icon rendered directly as 30x30 Wise circular badge */
+html[data-ui-theme="wise"] .trash-banner svg.wise-trash-badge-svg {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 6.5px !important;
+  box-sizing: border-box !important;
+  border-radius: 50% !important;
+  background: rgba(208, 50, 56, 0.12) !important;
+  color: var(--el-color-danger, #D03238) !important;
+  flex-shrink: 0 !important;
+}
+
+/* Header avatar chevron smooth rotation */
+html[data-ui-theme="wise"] .layout-header .toolbar .avatar .wise-chevron {
+  width: 15px !important;
+  height: 15px !important;
+  color: var(--wise-mute) !important;
+  margin-left: 2px;
+}
+
+/* Aside menu icons consistent alignment */
+html[data-ui-theme="wise"] .el-aside .el-menu-item > svg.wise-icon {
+  margin-left: 0 !important;
+}
