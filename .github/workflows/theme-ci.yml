@@ -24,18 +24,18 @@ jobs:
       - name: Validate themes
         run: npm run validate
 
-      - name: Build theme packages (.zip)
+      - name: Build theme packages (.dtp)
         run: npm run build
 
-      - name: Upload built zips artifact
+      - name: Upload built .dtp packages artifact
         uses: actions/upload-artifact@v4
         with:
-          name: dovailo-themes-zips
-          path: dist/*.zip
+          name: dovailo-themes-dtp
+          path: dist/*.dtp
 
       - name: Create Release on tag
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/*.zip
+          files: dist/*.dtp
           generate_release_notes: true

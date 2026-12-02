@@ -107,7 +107,7 @@ if (names.length === 0) {
 for (const name of names) {
 	const validated = validateThemeDir(name);
 	const zipBuf = buildZipBuffer(validated.files);
-	const outName = `${validated.id}-v${validated.manifest.version}.zip`;
+	const outName = `${validated.id}-v${validated.manifest.version}.dtp`;
 	const outPath = path.join(DIST_DIR, outName);
 	fs.writeFileSync(outPath, zipBuf);
 	console.log(`Built dist/${outName} (${(zipBuf.length / 1024).toFixed(1)} KB, ${validated.files.length} files)`);
