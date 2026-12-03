@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6F3EE"/>
+      <stop offset="55%" stop-color="#EEEAE2"/>
+      <stop offset="100%" stop-color="#E7E0D5"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#1C1917" flood-opacity="0.11"/>
+    </filter>
+    <filter id="phoneShadow" x="-16%" y="-10%" width="136%" height="128%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#1C1917" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Warm paper backdrop -->
+  <rect width="640" height="360" rx="16" fill="url(#bg)"/>
+  <circle cx="560" cy="40" r="140" fill="#3B82F6" fill-opacity="0.08"/>
+  <circle cx="90" cy="330" r="130" fill="#B59B7D" fill-opacity="0.12"/>
+
+  <!-- Desktop Web Window -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="26" width="456" height="304" rx="16" fill="#F3F1EC" stroke="#DED8CE" stroke-width="1"/>
+    <!-- Left Warm Paper Rail -->
+    <rect x="28" y="26" width="114" height="304" rx="16" fill="#F3F1EC"/>
+    <!-- Brand -->
+    <rect x="42" y="42" width="22" height="22" rx="7" fill="url(#accent)"/>
+    <path d="M48 53.5L53 49L58 53.5M49.5 52.2V57.2H56.5V52.2" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="70" y="48" width="48" height="8" rx="4" fill="#1C1917"/>
+    <!-- Compose CTA -->
+    <rect x="42" y="76" width="88" height="26" rx="9" fill="url(#accent)"/>
+    <rect x="64" y="86" width="44" height="6" rx="3" fill="#FFF" fill-opacity="0.92"/>
+    <!-- Active Nav Item -->
+    <rect x="40" y="114" width="92" height="26" rx="8" fill="#FFFFFF" stroke="#E6E1D9" stroke-width="0.9"/>
+    <rect x="40" y="120" width="3" height="14" rx="1.5" fill="#2563EB"/>
+    <circle cx="54" cy="127" r="4" stroke="#2563EB" stroke-width="1.5"/>
+    <rect x="64" y="124" width="38" height="6" rx="3" fill="#1C1917"/>
+    <rect x="112" y="121" width="14" height="12" rx="6" fill="#2563EB"/>
+    <!-- Inactive Nav Items -->
+    <circle cx="54" cy="154" r="3.5" stroke="#857E75" stroke-width="1.4"/>
+    <rect x="64" y="151" width="44" height="5.5" rx="2.75" fill="#857E75" fill-opacity="0.65"/>
+    <circle cx="54" cy="178" r="3.5" stroke="#857E75" stroke-width="1.4"/>
+    <rect x="64" y="175" width="36" height="5.5" rx="2.75" fill="#857E75" fill-opacity="0.55"/>
+    <circle cx="54" cy="202" r="3.5" stroke="#857E75" stroke-width="1.4"/>
+    <rect x="64" y="199" width="40" height="5.5" rx="2.75" fill="#857E75" fill-opacity="0.55"/>
+    <circle cx="54" cy="226" r="3.5" stroke="#857E75" stroke-width="1.4"/>
+    <rect x="64" y="223" width="32" height="5.5" rx="2.75" fill="#857E75" fill-opacity="0.55"/>
+
+    <!-- Framed Main Paper Workspace -->
+    <rect x="144" y="34" width="332" height="288" rx="12" fill="#FDFCFA" stroke="#E7E2DA" stroke-width="1"/>
+    <!-- Top Header inside Workspace -->
+    <line x1="144" y1="72" x2="476" y2="72" stroke="#EFECE5" stroke-width="1"/>
+    <rect x="160" y="48" width="52" height="10" rx="5" fill="#1C1917"/>
+    <rect x="234" y="43" width="148" height="20" rx="8" fill="#F3F1EC"/>
+    <circle cx="246" cy="53" r="3.5" stroke="#857E75" stroke-width="1.4"/>
+    <rect x="255" y="50.5" width="66" height="5" rx="2.5" fill="#A69F95"/>
+    <circle cx="430" cy="53" r="8.5" fill="#F3F1EC"/>
+    <circle cx="454" cy="53" r="10" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.2"/>
+
+    <!-- Rounded Email Rows with Web Avatars -->
+    <rect x="152" y="82" width="316" height="42" rx="10" fill="#EFF6FF" fill-opacity="0.85"/>
+    <circle cx="172" cy="103" r="10" fill="#DBEAFE"/>
+    <circle cx="188" cy="97.5" r="2.8" fill="#2563EB"/>
+    <rect x="196" y="94" width="62" height="7" rx="3.5" fill="#1C1917"/>
+    <rect x="266" y="93" width="44" height="10" rx="5" fill="#2563EB" fill-opacity="0.14"/>
+    <rect x="196" y="107" width="192" height="5.5" rx="2.75" fill="#857E75" fill-opacity="0.65"/>
+    <rect x="424" y="95" width="28" height="5" rx="2.5" fill="#A39C92"/>
+
+    <rect x="152" y="132" width="316" height="40" rx="10" fill="#FDFCFA"/>
+    <circle cx="172" cy="152" r="10" fill="#EFECE5"/>
+    <rect x="196" y="144" width="62" height="6.5" rx="3.25" fill="#3F3A36"/>
+    <rect x="196" y="156" width="208" height="5.5" rx="2.75" fill="#A39C92" fill-opacity="0.7"/>
+    <rect x="424" y="145" width="28" height="5" rx="2.5" fill="#B5AFA6"/>
+
+    <rect x="152" y="180" width="316" height="40" rx="10" fill="#F8F6F1"/>
+    <circle cx="172" cy="200" r="10" fill="#E7EFEA"/>
+    <rect x="196" y="192" width="76" height="6.5" rx="3.25" fill="#3F3A36"/>
+    <rect x="196" y="204" width="180" height="5.5" rx="2.75" fill="#A39C92" fill-opacity="0.7"/>
+    <rect x="424" y="193" width="28" height="5" rx="2.5" fill="#B5AFA6"/>
+
+    <rect x="152" y="228" width="316" height="40" rx="10" fill="#FDFCFA"/>
+    <circle cx="172" cy="248" r="10" fill="#ECEAF4"/>
+    <rect x="196" y="240" width="58" height="6.5" rx="3.25" fill="#3F3A36"/>
+    <rect x="196" y="252" width="198" height="5.5" rx="2.75" fill="#A39C92" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Overlapping Mobile Phone Preview (Zero Sidebar, Tab-First) -->
+  <g filter="url(#phoneShadow)">
+    <rect x="438" y="64" width="174" height="274" rx="26" fill="#F3F1EC" stroke="#D9D2C7" stroke-width="1.5"/>
+    <!-- Top Header -->
+    <rect x="454" y="82" width="48" height="10" rx="5" fill="#1C1917"/>
+    <rect x="552" y="77" width="20" height="20" rx="10" fill="#EFF6FF"/>
+    <path d="M558.5 87L565.5 87M562 83.5L562 90.5" stroke="#2563EB" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="588" cy="87" r="10" fill="#EFECE5" stroke="#DFD9CF" stroke-width="1"/>
+
+    <!-- Top Segmented Sub-Tabs (No Sidebar!) -->
+    <rect x="450" y="106" width="150" height="26" rx="13" fill="#EAE6DE"/>
+    <rect x="453" y="109" width="46" height="20" rx="10" fill="#FFFFFF" stroke="#E6E1D9" stroke-width="0.8"/>
+    <rect x="462" y="116.5" width="28" height="5" rx="2.5" fill="#2563EB"/>
+    <rect x="510" y="116.5" width="24" height="5" rx="2.5" fill="#857E75" fill-opacity="0.7"/>
+    <rect x="552" y="116.5" width="28" height="5" rx="2.5" fill="#857E75" fill-opacity="0.6"/>
+
+    <!-- Framed Mobile Paper Sheet -->
+    <rect x="442" y="140" width="166" height="194" rx="18" fill="#FDFCFA" stroke="#E7E2DA" stroke-width="0.9"/>
+
+    <!-- Mobile Rounded Mail Rows -->
+    <circle cx="465" cy="166" r="12" fill="#EFF6FF"/>
+    <rect x="484" y="159" width="60" height="6.5" rx="3.25" fill="#1C1917"/>
+    <rect x="484" y="170" width="104" height="5" rx="2.5" fill="#857E75" fill-opacity="0.7"/>
+    <line x1="456" y1="189" x2="594" y2="189" stroke="#F1EDE7" stroke-width="1"/>
+
+    <circle cx="465" cy="210" r="12" fill="#EFECE5"/>
+    <rect x="484" y="203" width="52" height="6.5" rx="3.25" fill="#3F3A36"/>
+    <rect x="484" y="214" width="94" height="5" rx="2.5" fill="#A39C92" fill-opacity="0.75"/>
+    <line x1="456" y1="233" x2="594" y2="233" stroke="#F1EDE7" stroke-width="1"/>
+
+    <circle cx="465" cy="254" r="12" fill="#EDE7DC"/>
+    <rect x="484" y="247" width="68" height="6.5" rx="3.25" fill="#3F3A36"/>
+    <rect x="484" y="258" width="88" height="5" rx="2.5" fill="#A39C92" fill-opacity="0.75"/>
+
+    <!-- Floating Bottom Ceramic Tabbar -->
+    <rect x="449" y="290" width="152" height="36" rx="18" fill="#FFFFFF" stroke="#E4DED4" stroke-width="1"/>
+    <rect x="453" y="294" width="38" height="28" rx="14" fill="#EFF6FF"/>
+    <rect x="465" y="302" width="14" height="10" rx="3" stroke="#2563EB" stroke-width="1.5"/>
+    <circle cx="508" cy="308" r="5" stroke="#857E75" stroke-width="1.5"/>
+    <rect x="539" y="303" width="10" height="10" rx="2.5" stroke="#857E75" stroke-width="1.5"/>
+    <circle cx="578" cy="308" r="5" stroke="#857E75" stroke-width="1.5"/>
+  </g>
+</svg>
