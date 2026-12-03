@@ -3565,15 +3565,33 @@ html[data-custom-theme="atelier"] .el-button:active:not(.is-disabled) {
   transform: scale(0.97);
 }
 
-html[data-custom-theme="atelier"] .el-button--primary {
+html[data-custom-theme="atelier"] .el-button--primary:not(.is-plain):not(.is-text):not(.is-link) {
+  --el-button-text-color: #FFFFFF;
   --el-button-bg-color: var(--el-color-primary);
   --el-button-border-color: var(--el-color-primary);
+  --el-button-hover-text-color: #FFFFFF;
   --el-button-hover-bg-color: var(--el-color-primary-dark-2);
   --el-button-hover-border-color: var(--el-color-primary-dark-2);
 }
 
-html[data-custom-theme="atelier"] .el-button--default,
-html.dark[data-custom-theme="atelier"] .el-button--default {
+html[data-custom-theme="atelier"] .el-button--primary.is-plain {
+  --el-button-text-color: var(--accent-active-text);
+  --el-button-bg-color: rgba(var(--accent-rgb), 0.11);
+  --el-button-border-color: rgba(var(--accent-rgb), 0.32);
+  --el-button-hover-text-color: #FFFFFF;
+  --el-button-hover-bg-color: var(--el-color-primary);
+  --el-button-hover-border-color: var(--el-color-primary);
+  --el-button-active-text-color: #FFFFFF;
+}
+
+html.dark[data-custom-theme="atelier"] .el-button--primary.is-plain {
+  --el-button-text-color: var(--accent-active-text);
+  --el-button-bg-color: rgba(var(--accent-rgb), 0.16);
+  --el-button-border-color: rgba(var(--accent-rgb), 0.36);
+}
+
+html[data-custom-theme="atelier"] .el-button--default:not(.is-text):not(.is-link),
+html.dark[data-custom-theme="atelier"] .el-button--default:not(.is-text):not(.is-link) {
   --el-button-bg-color: var(--at-surface-elevated);
   --el-button-border-color: var(--at-border-strong);
   --el-button-text-color: var(--at-ink);
@@ -3585,8 +3603,8 @@ html.dark[data-custom-theme="atelier"] .el-button--default {
   color: var(--at-ink);
 }
 
-html[data-custom-theme="atelier"] .el-button--default:hover,
-html.dark[data-custom-theme="atelier"] .el-button--default:hover {
+html[data-custom-theme="atelier"] .el-button--default:not(.is-text):not(.is-link):hover,
+html.dark[data-custom-theme="atelier"] .el-button--default:not(.is-text):not(.is-link):hover {
   background: var(--at-hover);
   border-color: rgba(var(--accent-rgb), 0.38);
   color: var(--at-ink);
