@@ -1714,7 +1714,8 @@ html[data-custom-theme="atelier"] .email-container {
 
 html[data-custom-theme="atelier"] .email-container > .header-actions {
   min-height: 44px;
-  padding: 4px 16px;
+  padding: 4px 16px !important;
+  gap: 10px !important;
   background: var(--at-surface);
   box-shadow: var(--header-actions-border);
   transition: background-color 180ms ease;
@@ -1722,6 +1723,51 @@ html[data-custom-theme="atelier"] .email-container > .header-actions {
 
 html[data-custom-theme="atelier"] .email-container > .header-actions.is-selecting {
   background: rgba(var(--accent-rgb), 0.09);
+}
+
+html[data-custom-theme="atelier"] .email-container > .header-actions .header-left {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  column-gap: 6px !important;
+  row-gap: 6px !important;
+  padding-left: 0 !important;
+  min-width: 0;
+}
+
+/* Unified selection count pill on both Web and Mobile */
+html[data-custom-theme="atelier"] .email-container > .header-actions .selection-pill {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px !important;
+  padding: 0 10px 0 7px !important;
+  margin-right: 4px !important;
+  border-radius: 999px;
+  background: var(--el-color-primary);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: filter 150ms ease, transform 120ms ease;
+}
+
+html[data-custom-theme="atelier"] .email-container > .header-actions .selection-pill svg {
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0;
+}
+
+html[data-custom-theme="atelier"] .email-container > .header-actions .selection-pill:hover {
+  filter: brightness(1.06);
+}
+
+html[data-custom-theme="atelier"] .email-container > .header-actions .selection-pill:active {
+  transform: scale(0.95);
 }
 
 /* Align header Select-All checkbox cleanly above the enlarged avatar column */
@@ -1734,38 +1780,42 @@ html[data-custom-theme="atelier"] .email-container > .header-actions.is-selectin
     align-items: center;
     justify-content: center;
   }
+}
 
-  html[data-custom-theme="atelier"] .email-container > .header-actions .selection-pill {
-    display: inline-flex !important;
-    align-items: center;
-    gap: 4px;
-    height: 26px;
-    padding: 0 9px 0 6px;
-    border-radius: 999px;
-    background: var(--el-color-primary);
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: filter 150ms ease, transform 120ms ease;
-  }
+/* Uniform 30x30 hover box & exact 18x18 icon glyph across all toolbar buttons (bare .icon & .icon-trigger) */
+html[data-custom-theme="atelier"] .email-container > .header-actions .icon-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
+  color: var(--at-ink-2);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
+}
 
-  html[data-custom-theme="atelier"] .email-container > .header-actions .selection-pill:hover {
-    filter: brightness(1.06);
-  }
+html[data-custom-theme="atelier"] .email-container > .header-actions .icon-trigger:hover {
+  background: var(--at-surface-2);
+  color: var(--at-ink);
+}
 
-  html[data-custom-theme="atelier"] .email-container > .header-actions .selection-pill:active {
-    transform: scale(0.95);
-  }
+html[data-custom-theme="atelier"] .email-container > .header-actions .icon-trigger:active {
+  transform: scale(0.92);
 }
 
 html[data-custom-theme="atelier"] .email-container > .header-actions .icon {
+  box-sizing: border-box !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 6px !important;
+  margin: 0 !important;
+  border-radius: 9px !important;
   color: var(--at-ink-2);
-  border-radius: 8px;
-  padding: 5px;
-  margin: -5px;
-  box-sizing: content-box;
+  flex-shrink: 0;
   transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
 }
 
@@ -1776,6 +1826,48 @@ html[data-custom-theme="atelier"] .email-container > .header-actions .icon:hover
 
 html[data-custom-theme="atelier"] .email-container > .header-actions .icon:active {
   transform: scale(0.92);
+}
+
+/* Icons wrapped in .icon-trigger inherit hover box from parent and render crisp 18x18 glyph */
+html[data-custom-theme="atelier"] .email-container > .header-actions .icon-trigger > .icon {
+  box-sizing: content-box !important;
+  width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  transform: none !important;
+}
+
+@media (max-width: 767px) {
+  html[data-custom-theme="atelier"] .email-container > .header-actions {
+    padding: 4px 12px !important;
+    gap: 8px !important;
+  }
+
+  html[data-custom-theme="atelier"] .email-container > .header-actions > .el-checkbox {
+    width: 34px !important;
+    height: 32px !important;
+    margin-left: 4px;
+  }
+
+  html[data-custom-theme="atelier"] .email-container > .header-actions .icon-trigger,
+  html[data-custom-theme="atelier"] .email-container > .header-actions .icon {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  html[data-custom-theme="atelier"] .email-container > .header-actions .icon {
+    padding: 7px !important;
+  }
+
+  html[data-custom-theme="atelier"] .email-container > .header-actions .icon-trigger > .icon {
+    width: 18px !important;
+    height: 18px !important;
+    padding: 0 !important;
+  }
 }
 
 html[data-custom-theme="atelier"] .email-container > .header-actions .email-count {
@@ -2968,7 +3060,7 @@ html[data-custom-theme="atelier"] .user-box > .header-actions,
 html[data-custom-theme="atelier"] .perm-box > .header-actions {
   min-height: 48px;
   padding: 8px 18px !important;
-  gap: 14px !important;
+  gap: 8px !important;
   background: var(--at-surface) !important;
   box-shadow: var(--header-actions-border) !important;
 }
@@ -2976,11 +3068,14 @@ html[data-custom-theme="atelier"] .perm-box > .header-actions {
 html[data-custom-theme="atelier"] .user-box > .header-actions .icon,
 html[data-custom-theme="atelier"] .perm-box > .header-actions .icon,
 html[data-custom-theme="atelier"] .reg-key > .header-actions .icon {
+  box-sizing: border-box !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 6px !important;
+  margin: 0 !important;
   color: var(--at-ink-2);
   border-radius: 9px;
-  padding: 5px;
-  margin: -5px;
-  box-sizing: content-box;
+  flex-shrink: 0;
   transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
 }
 
